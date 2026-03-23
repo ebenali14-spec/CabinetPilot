@@ -22,6 +22,7 @@ import { ConsultationAdd } from './features/doctor/components/consultation-add/c
 import { ConsultationDetailsPatient } from './features/patient/components/consultation-details-patient/consultation-details-patient';
 import { Error404 } from './features/sharedAll/components/error404/error404';
 import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
+import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,children:[        
@@ -69,7 +70,8 @@ export const routes: Routes = [
 
     {path:"public",component:PublicLayout,children:[
         {path:"signIn",title:"inscription",component:SignIn},
-        { path: 'login', title: 'Connexion', component: Login},
+        { path: 'loginPatients', title: 'Connexion', component: Login},
+        { path: 'loginAdmin', title: 'Connexion Admin', component: LoginAdmin},
          {path:"home",title:"Accueil",component:Home},
          { path: '', redirectTo:'home',pathMatch:"full"}
         
