@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from "@angular/router";
-import { HeaderNav } from '../../../sharedAll/components/header-nav/header-nav';
 
 @Component({
   selector: 'app-public-layout',
-  imports: [RouterOutlet,HeaderNav],
+  imports: [RouterOutlet],
   templateUrl: './public-layout.html',
   styleUrl: './public-layout.css',
 })

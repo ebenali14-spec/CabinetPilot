@@ -1,37 +1,49 @@
 <section class="py-5 bg-light">
   <div class="container">
+
+    <!-- Infos + Image -->
     <div class="row align-items-center">
 
       <!-- Texte -->
-      <div class="col-md-6">
-        <h1 class="fw-bold">
-          Dr. XXXX
-        </h1>
+      <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
+        <h1 class="fw-bold">Dr. XXXX</h1>
 
         <h4 class="text-primary mb-3">
-          XXXX specialite
+          XXXX spécialité
         </h4>
 
         <p class="text-muted">
           description doc
         </p>
-        <div class="d-flex gap-2">
-        <a href="#" class="btn btn-primary mt-3">
-          S'inscrire 
-        </a>
-         <a href="#" class="btn btn-primary mt-3">
-          Se connecter
-        </a> </div>
+
+        <p class="text-muted">
+          adresse
+        </p>
       </div>
 
       <!-- Image -->
       <div class="col-md-6 text-center">
-        <img src="assets/img/doctor.jpg" 
-             class="img-fluid rounded shadow" 
-             style="max-height: 350px;">
+        <img 
+          
+          class="img-fluid rounded shadow"
+          style="max-height: 250px; width: auto; object-fit: contain;"
+          alt="doctor"
+        >
       </div>
 
     </div>
+
+    <!-- Buttons -->
+    <div class="d-flex gap-2 justify-content-center mt-4">
+      <a routerLink="/public/signIn" class="btn btn-primary">
+        S'inscrire
+      </a>
+
+      <a routerLink="/public/loginPatients" class="btn btn-outline-primary">
+        Se connecter
+      </a>
+    </div>
+
   </div>
 </section>
 <section class="py-5">

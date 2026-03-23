@@ -4,7 +4,7 @@ import { HeaderNav } from "./features/sharedAll/components/header-nav/header-nav
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, HeaderNav],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

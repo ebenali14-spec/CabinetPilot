@@ -23,10 +23,12 @@ import { ConsultationDetailsPatient } from './features/patient/components/consul
 import { Error404 } from './features/sharedAll/components/error404/error404';
 import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
 import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
+import { GestionProfil } from './features/sharedAll/components/gestion-profil/gestion-profil';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,children:[        
         {path:"dash",title:"Dashboard",component:DashboardDoc},
+        {path:"profil",title:"Parametres profil",component:GestionProfil},
         {path:"agenda",title:"Agenda",component:Agenda},
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails,children:[
@@ -43,6 +45,7 @@ export const routes: Routes = [
 
     {path:"staff",component:StaffLayout,children:[
         {path:"dash",title:"Dashboard",component:DashStaff},
+        {path:"profil",title:"Parametres profil",component:GestionProfil},
            {path:"agenda",title:"Agenda",component:Agenda},
         {path:"patients",title:"Patients",component:PatientList},
           {path:"patients/:id",title:"Détails Patient",component:PatientDetails,children:[
@@ -59,9 +62,10 @@ export const routes: Routes = [
         {path:"dash",title:"Dashboard",component:DashboardPatient},
         {path:"medicalRec",title:"Dossier médical",component:MedicalRecordPatient},
         { path: "medicalRec/consultations/:cid", component: ConsultationDetailsPatient },
-        {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient,children:[
-            {path:"add",title:"Nouveau rdv",component:NewRdv} ]},
+        {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient},
+            {path:"newRdv",title:"Nouveau rdv",component:NewRdv},
         {path:"rdvs/:rid",title:"Details rdv",component:RdvDetailsPatient},
+        {path:"profil",title:"Parametres profil",component:GestionProfil},
         { path: '', redirectTo: 'dash',pathMatch:"full" }
 
 
