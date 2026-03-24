@@ -1,0 +1,164 @@
+<header id="header" class=" bg-white shadow-sm">
+
+  <div class="container d-flex justify-content-around">
+
+    <!-- LOGO EN HAUT -->
+    <div class="">
+      <a routerLink="public/home">
+        <img src="logo.png" alt="logo" class="img-fluid" style="max-height: 100px;">
+      </a>
+    </div>
+
+    <!-- NAVBAR EN DESSOUS -->
+    <nav class="navbar navbar-expand-xl justify-content-center">
+
+      <!-- bouton mobile -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-center" id="navmenu">
+        <ul class="navbar-nav text-center">
+@if(state=="visiteur") {
+          <li class="nav-item">
+            <a class="nav-link" routerLinkActive="link-primary" routerLink="public/home">Acceuil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLinkActive="link-primary" routerLink="public/loginPatients">Connexion</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" routerLinkActive="link-primary" routerLink="public/signIn">Inscription</a>
+          </li>
+
+  
+          <!-- Dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+              Plus
+            </a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" routerLink="public/loginAdmin">Espace Praticiens & Staff </a></li>
+             
+            </ul>
+          </li>}
+@else if (state==="patient") {
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/patient/dash">
+    Dashboard
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/patient/medicalRec">
+    Dossier médical
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/patient/rdvs">
+    Mes rendez-vous
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="patient/profil">
+    Profil
+  </a>
+</li>
+
+}
+@else if (state==="doctor") {
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/doc/dash"
+     routerLinkActive="link-primary"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Dashboard
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/doc/agenda"
+     routerLinkActive="link-primary">
+    Agenda
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/doc/patients"
+     routerLinkActive="link-primary">
+    Patients
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/doc/Rdvs"
+     routerLinkActive="link-primary">
+    Rendez-vous
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="doctor/profil">
+    Profil
+  </a>
+</li>
+}
+@else if (state==="staff") {
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/staff/dash"
+     routerLinkActive="link-primary"
+     [routerLinkActiveOptions]="{ exact: true }">
+    Dashboard
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/staff/agenda"
+     routerLinkActive="link-primary">
+    Agenda
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/staff/patients"
+     routerLinkActive="link-primary">
+    Patients
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/staff/Rdvs"
+     routerLinkActive="link-primary">
+    Rendez-vous
+  </a>
+</li>
+
+<li class="nav-item">
+  <a class="nav-link"
+     routerLink="/staff/availability"
+     routerLinkActive="link-primary">
+    Crénaux
+  </a>
+</li>
+<li class="nav-item">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="staff/profil">
+    Profil
+  </a>
+</li>
+}
+
+
+        </ul>
+      </div>
+
+    </nav>
+
+  </div>
+
+</header>

@@ -1,0 +1,141 @@
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+
+        <div class="card shadow">
+          <div class="card-body p-4">
+
+            <h3 class="text-center mb-4">Inscription</h3>
+
+            <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+
+              <!-- Nom -->
+              <div class="mb-3">
+                <label class="form-label">Nom</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'nom')"
+                type="text" class="form-control" placeholder="Votre nom" formControlName="nom">
+                @if (formHelper.isInvalid(signInForm, 'nom')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'nom') }}</div>
+                }
+              </div>
+
+              <!-- Prénom -->
+              <div class="mb-3">
+                <label class="form-label">Prénom</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'prenom')"
+                type="text" class="form-control" placeholder="Votre prénom" formControlName="prenom">
+                @if (formHelper.isInvalid(signInForm, 'prenom')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'prenom') }}</div>
+                }
+              </div>
+<!--Adresse date naissance sexe-->
+  <div class="mb-3">
+                <label class="form-label">Adresse</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'adresse')"
+                type="text" class="form-control" placeholder="Votre adresse" formControlName="adresse">
+                @if (formHelper.isInvalid(signInForm, 'adresse')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'adresse') }}</div>
+                }
+              </div>
+    <div class="mb-3">
+                <label class="form-label"> Date de naissance </label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'dateNaissance')"
+                type="date" class="form-control" formControlName="dateNaissance">
+                @if (formHelper.isInvalid(signInForm, 'dateNaissance')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'dateNaissance') }}</div>
+                }
+              </div>
+
+  <div class="mb-3">
+  <div class="d-flex align-items-center gap-5">
+  
+  <label class="form-label mb-0">Sexe :</label>
+
+  <div class="btn-group" role="group" aria-label="Sexe">
+
+    <input type="radio" class="btn-check" name="sexe" id="homme" autocomplete="off" value="homme" formControlName="sexe" [class.is-invalid]="formHelper.isInvalid(signInForm, 'sexe')" >
+    <label class="btn btn-outline-primary" for="homme">Homme</label>
+
+    <input type="radio" class="btn-check" name="sexe" id="femme" autocomplete="off" value="femme" formControlName="sexe" [class.is-invalid]="formHelper.isInvalid(signInForm, 'sexe')" >
+    <label class="btn btn-outline-primary" for="femme">Femme</label>
+
+  </div>
+
+</div>
+  @if (formHelper.isInvalid(signInForm, 'sexe')) {
+    <div class="invalid-feedback d-block mt-2">{{ formHelper.getError(signInForm, 'sexe') }}</div>
+  }
+</div>
+    
+              <!-- Email -->
+              <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'email')"
+                type="email" class="form-control" placeholder="exemple@mail.com" formControlName="email">
+                @if (formHelper.isInvalid(signInForm, 'email')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'email') }}</div>
+                }
+              </div>
+
+              <!-- Téléphone -->
+              <div class="mb-3">
+                <label class="form-label">Téléphone</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'telephone')"
+                type="tel" class="form-control" placeholder="Votre numéro" formControlName="telephone">
+                @if (formHelper.isInvalid(signInForm, 'telephone')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'telephone') }}</div>
+                }
+              </div>
+
+              <!-- Password + login -->
+                <div class="mb-3">
+                <label class="form-label">Login</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'login')"
+                type="text" class="form-control" placeholder="Votre nom d'utilisateur" formControlName="login">
+                @if (formHelper.isInvalid(signInForm, 'login')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'login') }}</div>
+                }
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Mot de passe</label>
+                <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'password')"
+                type="password" class="form-control" placeholder="********" formControlName="password">
+                @if (formHelper.isInvalid(signInForm, 'password')) {
+                  <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'password') }}</div>
+                }
+              </div>
+
+              <!-- Button -->
+              <button [disabled]="signInForm.invalid" class="btn btn-primary w-100">
+                S'inscrire
+              </button>
+
+            </form>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    @if (errorMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-danger mb-0" role="alert">
+            {{ errorMsg }}
+          </div>
+        </div>
+      </div>
+    }
+    @if (successMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-success mb-0" role="alert">
+            {{ successMsg }}
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
