@@ -24,9 +24,10 @@ import { Error404 } from './features/sharedAll/components/error404/error404';
 import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
 import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
 import { GestionProfil } from './features/sharedAll/components/gestion-profil/gestion-profil';
+import { authGuard } from './auth-guard';
 
 export const routes: Routes = [
-    {path:"doc",component:DoctorLayout,children:[        
+    {path:"doc",component:DoctorLayout,canActivate:[authGuard],children:[        
         {path:"dash",title:"Dashboard",component:DashboardDoc},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
         {path:"agenda",title:"Agenda",component:Agenda},
@@ -43,7 +44,7 @@ export const routes: Routes = [
 ]},
 
 
-    {path:"staff",component:StaffLayout,children:[
+    {path:"staff",component:StaffLayout,canActivate:[authGuard],children:[
         {path:"dash",title:"Dashboard",component:DashStaff},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
            {path:"agenda",title:"Agenda",component:Agenda},
@@ -58,7 +59,7 @@ export const routes: Routes = [
     ]},
 
 
-        {path:"patient",component:PatientLayout,children:[
+        {path:"patient",component:PatientLayout,canActivate:[authGuard],children:[
         {path:"dash",title:"Dashboard",component:DashboardPatient},
         {path:"medicalRec",title:"Dossier médical",component:MedicalRecordPatient},
         { path: "medicalRec/consultations/:cid", component: ConsultationDetailsPatient },

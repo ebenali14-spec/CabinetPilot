@@ -1,1 +1,66 @@
-<p>dashboard-doc works!</p>
+<div class="container py-4">
+  <div class="p-4 mb-4 rounded-3 bg-light shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h3 class="mb-1">Bienvenue, Dr. Karim Haddad</h3>
+    <div class="d-flex flex-wrap">
+      <button class="btn btn-outline-success m-1 fw-bold" type="button">Ajouter une consultation</button>
+      <button class="btn btn-outline-dark m-1 fw-bold" type="button">Voir mes patients</button>
+      <button class="btn btn-outline-primary m-1 fw-bold" type="button">Consulter l'agenda</button>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h6 class="text-muted">Consultations aujourd'hui</h6>
+          <h3 class="mb-0">8</h3>
+          <small class="text-muted">Total prevu</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h6 class="text-muted">Patients suivis</h6>
+          <h3 class="mb-0">54</h3>
+          <small class="text-muted">Actifs</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h6 class="text-muted">Rendez-vous en attente</h6>
+          <h3 class="mb-0">3</h3>
+          <small class="text-warning fw-semibold">A valider</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0">
+    <div class="card-body">
+      <h5 class="mb-3">Planning du jour (exemple)</h5>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>09:00</strong> - Consultation generale avec <strong>Amira S.</strong>
+          </div>
+          <span class="badge text-bg-success">EFFECTUE</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>11:30</strong> - Suivi traitement avec <strong>Yacine B.</strong>
+          </div>
+          <span class="badge text-bg-warning">EN_ATTENTE</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>15:00</strong> - Controle post-operatoire avec <strong>Nour A.</strong>
+          </div>
+          <span class="badge text-bg-danger">ANNULE</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -6,19 +6,50 @@
         <h3>Connexion Praticiens & Staff </h3>
       </div>
 
-      <form>
+      <form [formGroup]="cnxForm" (ngSubmit)="onSubmit()">
         <div class="mb-3">
-          <input type="text" class="form-control" placeholder="Username" required>
+          <input
+            type="text"
+            name="login"
+            class="form-control"
+            placeholder="Username"
+            formControlName="login"
+          >
         </div>
 
         <div class="mb-3">
-          <input type="password" class="form-control" placeholder="Password" required>
+          <input
+            type="password"
+            name="mdp"
+            class="form-control"
+            placeholder="Password"
+            formControlName="password"
+          >
         </div>
 
-        <button type="submit" class="btn btn-primary w-100 m-1">
+        <button type="submit" [disabled]="cnxForm.invalid" class="btn btn-primary w-100 m-1">
           Se connecter
         </button>
       </form>
+
+      @if (errorMsg) {
+        <div class="row justify-content-center mt-3">
+          <div class="col-md-6">
+            <div class="alert alert-danger mb-0" role="alert">
+              {{ errorMsg }}
+            </div>
+          </div>
+        </div>
+      }
+      @if (successMsg) {
+        <div class="row justify-content-center mt-3">
+          <div class="col-md-6">
+            <div class="alert alert-success mb-0" role="alert">
+              {{ successMsg }}
+            </div>
+          </div>
+        </div>
+      }
 
     </div>
   </div>

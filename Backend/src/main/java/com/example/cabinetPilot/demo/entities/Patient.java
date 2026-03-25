@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.example.cabinetPilot.demo.enums.UserRole;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.persistence.*;
 
@@ -12,6 +13,13 @@ public class Patient extends User {
     private LocalDate dateNaissance;
     private String sexe;
     private String adresse;
+    public Patient(String nom, String prenom, String email, String login, String password, String telephone, UserRole role, LocalDate dateNaissance, String sexe, String adresse) {
+        super(nom, prenom, email, login, password, telephone, role);
+        this.dateNaissance = dateNaissance;
+        this.sexe = sexe;
+        this.adresse = adresse;
+
+    }
 
     @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "dossier_id")
@@ -23,6 +31,9 @@ public class Patient extends User {
 
     @OneToMany(mappedBy = "patient")
     private List<Appointment> appointments;
+
+    public Patient() {
+    }
 
     public String getSexe() {
         return sexe;
@@ -72,11 +83,5 @@ public class Patient extends User {
         this.adresse = adresse;
     }
 
-    public Patient(String nom, String prenom, String email, String login, String password, String telephone, String role, LocalDate dateNaissance, String sexe, String adresse) {
-        super(nom, prenom, email, login, password, telephone, role);
-        this.dateNaissance = dateNaissance;
-        this.sexe = sexe;
-        this.adresse = adresse;
 
-    }
 }

@@ -48,4 +48,9 @@ public class AuthService implements IAuthService {
         return user;
 
     }
+
+    @Override
+    public User findUserById(int id) {
+        return userRepository.findById(id).orElseThrow(()->new RuntimeException("Utilisateur non trouvé"));
+    }
 }

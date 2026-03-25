@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { RouterLink, RouterLinkActive } from "@angular/router";
+import { Component, inject, OnInit } from '@angular/core';
+import { Router, RouterLink, RouterLinkActive } from "@angular/router";
 
 @Component({
   selector: 'app-header-nav',
@@ -8,9 +8,36 @@ import { RouterLink, RouterLinkActive } from "@angular/router";
   styleUrl: './header-nav.css',
 })
 export class HeaderNav implements OnInit {
-state:string=""
+router:Router=inject(Router)
+getState() {
+  return localStorage.getItem("state") ?? "visiteur";
+}
   ngOnInit(): void {
-    this.state=localStorage.getItem("state") || "visiteur"
   }
+  logout() {
+  localStorage.clear();
+  this.router.navigate(['public/loginPatients']);
+}
+goHome() {
+ 
+
+  if (this.getState() === 'doctor') {
+    this.router.navigate(['doc/dash']);
+    return;
+  }
+
+  if (this.getState() === 'staff') {
+    this.router.navigate(['staff/dash']);
+    return;
+  }
+
+  if (this.getState() === 'patient') {
+    this.router.navigate(['patient/dash']);
+    return;
+  }
+
+  // visiteur
+  this.router.navigate(['public/home']);
+}
 
 }

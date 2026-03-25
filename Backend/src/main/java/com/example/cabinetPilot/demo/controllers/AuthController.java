@@ -4,6 +4,7 @@ import com.example.cabinetPilot.demo.entities.AuthResponse;
 import com.example.cabinetPilot.demo.entities.LoginRequest;
 import com.example.cabinetPilot.demo.entities.Patient;
 import com.example.cabinetPilot.demo.entities.User;
+import com.example.cabinetPilot.demo.enums.UserRole;
 import com.example.cabinetPilot.demo.services.IAuthService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -20,8 +21,9 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody Patient patient){
         try{
+            patient.setRole(UserRole.patient);
             Patient saved=authService.registerPatient(patient);
-            return ResponseEntity.ok(new AuthResponse("Inscription réussie","patient",saved.getIdUser()));
+            return ResponseEntity.ok(new AuthResponse("Inscription réussie",UserRole.patient,saved.getIdUser()));
         } catch (RuntimeException e){
             return ResponseEntity.badRequest().body(e.getMessage());
         }
@@ -46,6 +48,18 @@ public class AuthController {
             return ResponseEntity.ok(new AuthResponse("Connexion réussie",user.getRole(),user.getIdUser()));
         } catch (RuntimeException e){
             return ResponseEntity.status(401).body(e.getMessage());
+        }
+
+
+    }
+    //user infos
+    @GetMapping("/users/{id}")
+    public ResponseEntity<?> getUserByID(@PathVariable int id){
+        try{
+            User user=authService.findUserById(id);
+            return ResponseEntity.ok(user);
+        } catch (RuntimeException e){
+            return ResponseEntity.status(404).body(e.getMessage());
         }
     }
 

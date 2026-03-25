@@ -3,6 +3,8 @@ import { inject, Injectable } from '@angular/core';
 import { Patient } from '../../../../models/patient';
 import { Observable } from 'rxjs';
 import { ApiResponse } from '../../../../models/api-response';
+import { LoginRequest } from '../../../../models/login-request';
+import { User } from '../../../../models/user';
 const URL="http://localhost:8090/auth"
 @Injectable({
   providedIn: 'root',
@@ -13,5 +15,13 @@ export class AuthService {
   register(p:Patient):Observable<ApiResponse>{
     return this.http.post<ApiResponse>(URL+"/register",p)
   }
+  loginPatient(l:LoginRequest):Observable<ApiResponse>{
+    return this.http.post<ApiResponse>(URL+"/login/patient",l)
+  }
+   loginDocStaff(l:LoginRequest):Observable<ApiResponse>{
+    return this.http.post<ApiResponse>(URL+"/login/docStaff",l)
+  }
+ 
+  
   
 }

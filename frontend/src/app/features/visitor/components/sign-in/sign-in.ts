@@ -26,7 +26,7 @@ export class SignIn {
     dateNaissance: ['',[Validators.required,dateNaissanceValidator]],
     sexe: ['homme',Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    telephone: ['',[Validators.pattern(/^[0-9]$/),Validators.required,Validators.minLength(8),Validators.maxLength(8)]],
+    telephone: ['0',[Validators.pattern(/^[0-9]{8}$/),Validators.required]],
     login: ['', [Validators.required]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });

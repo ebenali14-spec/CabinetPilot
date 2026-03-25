@@ -8,6 +8,7 @@ public interface IAuthService {
     User loginDocStaff(String login, String password);
 
     Patient registerPatient(Patient patient);
+    User findUserById(int id);
 
 
 }

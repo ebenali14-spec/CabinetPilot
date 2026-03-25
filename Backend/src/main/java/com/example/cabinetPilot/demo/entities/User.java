@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.example.cabinetPilot.demo.enums.UserRole;
 import jakarta.persistence.*;
 
 @Entity
@@ -18,12 +19,13 @@ public abstract class User {
     private String login;
     private String password;
     private String telephone;
-    private String role;
+    @Enumerated(EnumType.STRING)
+    private UserRole role;
 
     public User() {
     }
 
-    public User( String nom, String prenom, String email, String login, String password, String telephone, String role) {
+    public User( String nom, String prenom, String email, String login, String password, String telephone, UserRole role) {
         this.nom = nom;
         this.prenom = prenom;
         this.email = email;
@@ -87,11 +89,11 @@ public abstract class User {
         this.telephone = telephone;
     }
 
-    public String getRole() {
+    public UserRole getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(UserRole role) {
         this.role = role;
     }
 }

@@ -4,9 +4,9 @@
 
     <!-- LOGO EN HAUT -->
     <div class="">
-      <a routerLink="public/home">
-        <img src="logo.png" alt="logo" class="img-fluid" style="max-height: 100px;">
-      </a>
+    
+        <img (click)="goHome()" src="logo.png" alt="logo" class="img-fluid" style="max-height: 100px;">
+      
     </div>
 
     <!-- NAVBAR EN DESSOUS -->
@@ -18,8 +18,8 @@
       </button>
 
       <div class="collapse navbar-collapse justify-content-center" id="navmenu">
-        <ul class="navbar-nav text-center">
-@if(state=="visiteur") {
+        <ul class="navbar-nav text-center gap-2">
+@if(getState()=="visiteur") {
           <li class="nav-item">
             <a class="nav-link" routerLinkActive="link-primary" routerLink="public/home">Acceuil</a>
           </li>
@@ -41,7 +41,7 @@
              
             </ul>
           </li>}
-@else if (state==="patient") {
+@else if (getState()==="patient") {
 <li class="nav-item">
   <a class="nav-link" routerLinkActive="link-primary" routerLink="/patient/dash">
     Dashboard
@@ -60,13 +60,13 @@
   </a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" routerLinkActive="link-primary" routerLink="patient/profil">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/patient/profil">
     Profil
   </a>
 </li>
 
 }
-@else if (state==="doctor") {
+@else if (getState()==="doctor") {
 <li class="nav-item">
   <a class="nav-link"
      routerLink="/doc/dash"
@@ -100,12 +100,12 @@
   </a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" routerLinkActive="link-primary" routerLink="doctor/profil">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/doc/profil">
     Profil
   </a>
 </li>
 }
-@else if (state==="staff") {
+@else if (getState()==="staff") {
 <li class="nav-item">
   <a class="nav-link"
      routerLink="/staff/dash"
@@ -147,11 +147,15 @@
   </a>
 </li>
 <li class="nav-item">
-  <a class="nav-link" routerLinkActive="link-primary" routerLink="staff/profil">
+  <a class="nav-link" routerLinkActive="link-primary" routerLink="/staff/profil">
     Profil
   </a>
 </li>
 }
+@if (getState()!=='visiteur') {
+<li>
+  <button type="button"  class="btn btn-dark" (click)="logout()" > Déconnexion </button>
+</li>}
 
 
         </ul>

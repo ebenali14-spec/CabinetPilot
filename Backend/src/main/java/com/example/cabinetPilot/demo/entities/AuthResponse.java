@@ -1,11 +1,13 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.example.cabinetPilot.demo.enums.UserRole;
+
 public class AuthResponse {
     private String message;
-    private String role;
+    private UserRole role;
     private int id;
 
-    public AuthResponse(String message, String role, int id) {
+    public AuthResponse(String message, UserRole role, int id) {
         this.message = message;
         this.role = role;
         this.id = id;
@@ -29,11 +31,11 @@ public class AuthResponse {
 
 
 
-    public String getRole() {
+    public UserRole getRole() {
         return role;
     }
 
-    public void setRole(String role) {
+    public void setRole(UserRole role) {
         this.role = role;
     }
 }
