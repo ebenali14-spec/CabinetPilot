@@ -1,0 +1,129 @@
+<div class="container py-4">
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h4 class="mb-4">Ajouter un staff</h4>
+
+      <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+
+        <div class="row g-3">
+
+          <!-- NOM -->
+          <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control"
+              formControlName="nom"
+              [class.is-invalid]="helper.isInvalid(addForm,'nom')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'nom') }}
+            </div>
+          </div>
+
+          <!-- PRENOM -->
+          <div class="col-md-6">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-control"
+              formControlName="prenom"
+              [class.is-invalid]="helper.isInvalid(addForm,'prenom')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'prenom') }}
+            </div>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control"
+              formControlName="email"
+              [class.is-invalid]="helper.isInvalid(addForm,'email')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'email') }}
+            </div>
+          </div>
+
+          <!-- LOGIN -->
+          <div class="col-md-6">
+            <label class="form-label">Login</label>
+            <input type="text" class="form-control"
+              formControlName="login"
+              [class.is-invalid]="helper.isInvalid(addForm,'login')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'login') }}
+            </div>
+          </div>
+          <!-- LOGIN -->
+          <div class="col-md-6">
+            <label class="form-label">Mot de passe</label>
+            <input type="password" class="form-control"
+              formControlName="password"
+              [class.is-invalid]="helper.isInvalid(addForm,'password')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'login') }}
+            </div>
+          </div>
+
+          <!-- TELEPHONE -->
+          <div class="col-md-6">
+            <label class="form-label">Téléphone</label>
+            <input type="text" class="form-control"
+              formControlName="telephone"
+              [class.is-invalid]="helper.isInvalid(addForm,'telephone')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'telephone') }}
+            </div>
+          </div>
+
+          <!-- POSTE -->
+          <div class="col-md-6">
+            <label class="form-label">Poste</label>
+            <input type="text" class="form-control"
+              formControlName="poste"
+              [class.is-invalid]="helper.isInvalid(addForm,'poste')">
+
+            <div class="invalid-feedback">
+              {{ helper.getError(addForm,'poste') }}
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-4 d-flex justify-content-center gap-2">
+          <button type="submit" [disabled]="addForm.invalid" class="btn btn-primary">
+            Ajouter
+          </button>
+          <button type="reset" class="btn btn-secondary" routerLink="/doc/staff">
+            Annuler
+          </button>
+        </div>
+
+      </form>
+      @if (errorMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-danger mb-0" role="alert">
+            {{ errorMsg }}
+          </div>
+        </div>
+      </div>
+    }
+    @if (successMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-success mb-0" role="alert">
+            {{ successMsg }}
+          </div>
+        </div>
+      </div>
+    }
+
+    </div>
+  </div>
+
+</div>

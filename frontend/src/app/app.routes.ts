@@ -25,11 +25,17 @@ import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
 import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
 import { GestionProfil } from './features/sharedAll/components/gestion-profil/gestion-profil';
 import { authGuard } from './auth-guard';
+import { StaffList } from './features/doctor/components/staff-list/staff-list';
+import { StaffAdd } from './features/doctor/components/staff-add/staff-add';
+import { StaffDetails } from './features/doctor/components/staff-details/staff-details';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,canActivate:[authGuard],children:[        
         {path:"dash",title:"Dashboard",component:DashboardDoc},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
+        {path:"staff",title:"Votre staff",component:StaffList},
+        {path:"staff/add",title:"Votre staff",component:StaffAdd},
+        {path:"staff/:id",title:"Détails staff",component:StaffDetails},
         {path:"agenda",title:"Agenda",component:Agenda},
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails,children:[

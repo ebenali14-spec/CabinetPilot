@@ -1,0 +1,116 @@
+<div class="container py-4">
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="mb-4"> Modifier un Staff</h4>
+      @if(staff!==null){
+
+      <form [formGroup]="staffForm" (ngSubmit)="onSubmit()">
+
+        <div class="row g-3">
+
+          <!-- NOM -->
+          <div class="col-md-6">
+            <label class="form-label">Nom</label>
+            <input type="text" class="form-control"
+              formControlName="nom"
+              [class.is-invalid]="helper.isInvalid(staffForm,'nom')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'nom') }}
+            </div>
+          </div>
+
+          <!-- PRENOM -->
+          <div class="col-md-6">
+            <label class="form-label">Prénom</label>
+            <input type="text" class="form-control"
+              formControlName="prenom"
+              [class.is-invalid]="helper.isInvalid(staffForm,'prenom')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'prenom') }}
+            </div>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="col-md-6">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control"
+              formControlName="email"
+              [class.is-invalid]="helper.isInvalid(staffForm,'email')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'email') }}
+            </div>
+          </div>
+
+          <!-- LOGIN -->
+          <div class="col-md-6">
+            <label class="form-label">Login</label>
+            <input type="text" class="form-control"
+              formControlName="login"
+              [class.is-invalid]="helper.isInvalid(staffForm,'login')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'login') }}
+            </div>
+          </div>
+
+          <!-- TELEPHONE -->
+          <div class="col-md-6">
+            <label class="form-label">Téléphone</label>
+            <input type="text" class="form-control"
+              formControlName="telephone"
+              [class.is-invalid]="helper.isInvalid(staffForm,'telephone')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'telephone') }}
+            </div>
+          </div>
+
+          <!-- POSTE -->
+          <div class="col-md-6">
+            <label class="form-label">Poste</label>
+            <input type="text" class="form-control"
+              formControlName="poste"
+              [class.is-invalid]="helper.isInvalid(staffForm,'poste')">
+            <div class="invalid-feedback">
+              {{ helper.getError(staffForm,'poste') }}
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-4 d-flex justify-content-center gap-2">
+          <button type="submit" class="btn btn-primary" [disabled]="staffForm.invalid">Valider</button>
+          <button type="reset" class="btn btn-secondary" routerLink="/doc/staff">Annuler</button>
+        </div>
+
+      </form>
+    @if (errorMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-danger mb-0" role="alert">
+            {{ errorMsg }}
+          </div>
+        </div>
+      </div>
+    }
+    @if (successMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-success mb-0" role="alert">
+            {{ successMsg }}
+          </div>
+        </div>
+      </div>
+    }
+    }@else {
+   <div class="text-center py-5">
+  <div class="alert alert-warning shadow-sm rounded-3 p-4 mb-4" role="alert">
+    <span class="fw-semibold">Pas de staff avec cet identifiant</span>
+  </div>
+  <button type="button" class="btn btn-outline-primary px-4 py-2" routerLink="/doc/staff">
+    <i class="bi bi-arrow-left me-2"></i>
+    Retour à la liste
+  </button>
+</div>}
+
+    </div>
+  </div>
+</div>

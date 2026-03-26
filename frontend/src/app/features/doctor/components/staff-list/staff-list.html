@@ -1,0 +1,38 @@
+
+<div class="container py-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Liste du staff</h3>
+    <a routerLink="/doc/staff/add" class="btn btn-primary">Ajouter un staff</a>
+  </div>
+
+  <div class="row g-3">
+@if(staffList.length===0){
+<h5>Pas de staff</h5>
+}
+@else {
+@for(s of staffList; track $index){
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h6 class="card-title"> {{s.nom}} {{s.prenom}} </h6>
+          <p class="mb-1"><strong>Login:</strong> {{s.login}} </p>
+          <p class="mb-1"><strong>Email:</strong>  {{s.email}} </p>
+          <p class="mb-1"><strong>Téléphone:</strong> {{s.telephone}} </p>
+          <p class="mb-1"><strong>Poste:</strong>  {{s.poste}} </p>
+
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-primary  btn-sm w-50" [routerLink]="['/doc/staff',s.idUser]">Voir</button>
+            <button class="btn btn-danger btn-sm w-50" (click)="onDelete(s.idUser)">Supprimer</button>
+          </div>
+        </div>
+      </div>
+    </div>}
+  }
+
+
+    
+
+  </div>
+</div>
+
