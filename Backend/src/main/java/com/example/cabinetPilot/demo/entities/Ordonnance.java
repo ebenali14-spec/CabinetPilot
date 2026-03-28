@@ -11,7 +11,6 @@ public class Ordonnance {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
-    private LocalDate date;
 
     @ElementCollection
     private List<String> medicaments;
@@ -19,4 +18,36 @@ public class Ordonnance {
     @ManyToOne
     @JoinColumn(name = "consultation_id")
     private Consultation consultation;
+
+    public Ordonnance(Consultation consultation, List<String> medicaments) {
+        this.consultation = consultation;
+        this.medicaments = medicaments;
+    }
+
+    public Consultation getConsultation() {
+        return consultation;
+    }
+
+    public Ordonnance() {
+    }
+
+    public void setConsultation(Consultation consultation) {
+        this.consultation = consultation;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public List<String> getMedicaments() {
+        return medicaments;
+    }
+
+    public void setMedicaments(List<String> medicaments) {
+        this.medicaments = medicaments;
+    }
 }

@@ -7,4 +7,11 @@ export interface CreneauDTO {
     idDTO:number;
     disponible:boolean;
 }
+export interface ConsultationDTO {
+  id: number;
+  date: string; // Format ISO: "2026-03-28"
+  motif: string;
+}
+
+
 

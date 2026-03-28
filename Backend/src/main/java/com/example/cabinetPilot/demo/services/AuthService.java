@@ -4,6 +4,7 @@ import com.example.cabinetPilot.demo.entities.Doctor;
 import com.example.cabinetPilot.demo.entities.Patient;
 import com.example.cabinetPilot.demo.entities.Staff;
 import com.example.cabinetPilot.demo.entities.User;
+import com.example.cabinetPilot.demo.repositories.DoctorRepository;
 import com.example.cabinetPilot.demo.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,6 +15,8 @@ import javax.print.Doc;
 public class AuthService implements IAuthService {
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private DoctorRepository doctorRepository;
     @Override
     public User loginPatient(String login,String password){
         User user=userRepository.findByLogin(login)
@@ -33,6 +36,7 @@ public class AuthService implements IAuthService {
             throw new RuntimeException("Email existe déjà ");
         if(userRepository.existsByLogin(patient.getLogin()))
             throw new RuntimeException("Login existe déjà ");
+        patient.setDoctor(doctorRepository.findAll().get(0));
         return userRepository.save(patient);
 
     }

@@ -8,6 +8,7 @@ public class AppointmentDTO {
     private String statut;
     private String nomDoctor;
     private String prenomDoctor;
+    private int idPatient;
 
     public LocalDateTime getDate() {
         return date;
@@ -49,6 +50,7 @@ public class AppointmentDTO {
         this.statut = a.getStatut().name();
         this.nomDoctor = a.getDoctor().getNom();
         this.prenomDoctor = a.getDoctor().getPrenom();
+        this.idPatient=a.getPatient().getIdUser();
     }
 
     public AppointmentDTO() {
@@ -60,5 +62,13 @@ public class AppointmentDTO {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public int getIdPatient() {
+        return idPatient;
+    }
+
+    public void setIdPatient(int idPatient) {
+        this.idPatient = idPatient;
     }
 }

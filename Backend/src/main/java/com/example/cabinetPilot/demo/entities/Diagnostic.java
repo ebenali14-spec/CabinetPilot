@@ -13,4 +13,46 @@ public class Diagnostic {
     @ManyToOne
     @JoinColumn(name = "consultation_id")
     private Consultation consultation;
+
+    public Diagnostic(String code, Consultation consultation, String description) {
+        this.code = code;
+        this.consultation = consultation;
+        this.description = description;
+
+    }
+
+    public Diagnostic() {
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
+    public Consultation getConsultation() {
+        return consultation;
+    }
+
+    public void setConsultation(Consultation consultation) {
+        this.consultation = consultation;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
 }

@@ -43,4 +43,9 @@ public class AppointmentService implements IAppointmentService {
 
 
     }
+
+    @Override
+    public List<AppointmentDTO> getAllApointments() {
+        return appointmentRepository.findAll().stream().map(AppointmentDTO::new).toList();
+    }
 }

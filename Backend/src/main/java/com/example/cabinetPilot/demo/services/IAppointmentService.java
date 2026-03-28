@@ -8,6 +8,7 @@ import com.example.cabinetPilot.demo.entities.CreneauDTO;
 import java.util.List;
 
 public interface IAppointmentService {
-    Appointment createAppointment(AppointmentCreateDTO createDTO);
-    List<AppointmentDTO> getAppointmentsByIdPatient(int id );
+    public Appointment createAppointment(AppointmentCreateDTO createDTO);
+    public List<AppointmentDTO> getAppointmentsByIdPatient(int id );
+    public List<AppointmentDTO> getAllApointments();
 }

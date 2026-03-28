@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/authSerivce/auth-service';
 import { Patient } from '../../../../models/patient';
 import { Router } from '@angular/router';
 import { dateNaissanceValidator } from '../../../../helpers/date-naissance.validator';
 import { FormHelper } from '../../../../helpers/form-helper';
+import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardServiceAllUsers/dashboard-service-all-users';
 
 @Component({
   selector: 'app-sign-in',
@@ -12,11 +13,13 @@ import { FormHelper } from '../../../../helpers/form-helper';
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
 })
-export class SignIn {
+export class SignIn implements OnInit {
   successMsg=""
   errorMsg=""
+  dashSer:DashboardServiceAllUsers=inject(DashboardServiceAllUsers)
   formHelper=FormHelper
   router:Router=inject(Router)
+  idDoc:number=0;
   authService:AuthService=inject(AuthService)
   private readonly fb = inject(FormBuilder);
   readonly signInForm:FormGroup = this.fb.group({
@@ -30,11 +33,15 @@ export class SignIn {
     login: ['', [Validators.required]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
+ngOnInit(): void {
+  this.dashSer.getDoctorId().subscribe(d=>{this.idDoc=d})
+}
 
   onSubmit(){
     this.errorMsg = '';
     this.successMsg = '';
     let p:Patient=this.signInForm.value
+    p.idDoctor=4;
     console.log(p)
     this.authService.register(p).subscribe({
       next:(res)=>{

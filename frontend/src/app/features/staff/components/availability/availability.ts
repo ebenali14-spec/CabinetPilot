@@ -13,6 +13,7 @@ import { ChangeDisponibility } from '../../../../models/change-disponibility';
 })
 export class Availability implements OnInit {
   sucessMsg=""
+  Object=Object
   errorMsg=""
   listCreneaux!:CreneauDTO[]
   groupedCreneaux: { [key: string]: CreneauDTO[] } = {};

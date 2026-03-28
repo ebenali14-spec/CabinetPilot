@@ -35,4 +35,10 @@ public class AppointmentController {
     public List<AppointmentDTO> getAllApointmentsByPatient(@PathVariable("id") int id){
         return appointmentService.getAppointmentsByIdPatient(id);
     }
+
+    // get all apointments all users
+    @GetMapping("all")
+    public List<AppointmentDTO> getAllApointments(){
+        return appointmentService.getAllApointments();
+    }
 }

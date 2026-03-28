@@ -9,4 +9,5 @@ export interface AppointmentDTO {
   statut: string;        // ex: "CONFIRME", "ANNULE"
   nomDoctor: string;
   prenomDoctor: string;
+   idPatient?:number
 }

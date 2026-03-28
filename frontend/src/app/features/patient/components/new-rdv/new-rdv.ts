@@ -6,10 +6,11 @@ import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardS
 import { AppointmentGenerateDTO } from '../../../../models/appointment-generate-dto';
 import { AppointmentService } from '../../services/AppointmentService/appointment-service';
 import { ResDTO } from '../../../../models/response-dto';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-new-rdv',
-  imports: [DatePipe],
+  imports: [DatePipe,RouterLink],
   templateUrl: './new-rdv.html',
   styleUrl: './new-rdv.css',
 })

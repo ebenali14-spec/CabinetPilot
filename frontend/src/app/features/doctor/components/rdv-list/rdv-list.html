@@ -1,1 +1,50 @@
-<p>rdv-list works!</p>
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0"> Les rendezvous relatives à vos patients </h3>
+
+  </div>
+
+  <!-- Grid -->
+  <div class="row g-3">
+
+    <!-- Card 1 -->
+    @for(a of list;track $index){
+    <div class="col-md-4">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+
+          <h6 class="card-title">Rendez-vous</h6>
+
+          <p class="mb-1"><strong>Date:</strong> {{a.date | date }} </p>
+          <p class="mb-1"><strong>Heure:</strong> {{a.date | date:'hh:mm'}} </p>
+          <p class="mb-1"><strong>Médecin:</strong> Dr {{a.nomDoctor}} {{a.prenomDoctor}} </p>
+
+          <span  class=" px-2 py-1 rounded fw-semibold text-dark m-2 "
+  [class.bg-success]="a.statut === 'EFFECTUE'"
+  [class.bg-warning]="a.statut === 'CONFIRME'"
+  [class.bg-danger]="a.statut === 'ANNULE'">
+   {{a.statut |lowercase }} </span>
+
+          <div class="d-flex gap-2 m-2">
+            @if (getState()==="doctor" && a.statut==='ANNULE') {
+            <button class="btn btn-danger btn-sm w-50">
+              Supprimer
+            </button>}
+@if(a.statut==="CONFIRME"){
+<button class="btn btn-danger btn-sm w-50">
+              Annuler
+            </button>}
+            <button class="btn btn-primary btn-sm w-50" [routerLink]="[this.urlChemin(),a.idPatient]">
+              Voir
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>}
+
+  </div>
+
+</div>

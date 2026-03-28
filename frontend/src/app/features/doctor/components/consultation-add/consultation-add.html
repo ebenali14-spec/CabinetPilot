@@ -1,1 +1,163 @@
-<p>consultation-add works!</p>
+<div class="container py-4">
+
+  <h4 class="mb-4">Nouvelle consultation</h4>
+@if(successMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ successMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="successMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
+
+@if(errorMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ errorMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
+  <form [formGroup]="consultationForm" (ngSubmit)="onSubmit()">
+
+    <!-- Motif -->
+    <div class="mb-3">
+      <label class="form-label">Motif</label>
+      <input type="text" class="form-control" formControlName="motif">
+    </div>
+
+    <!-- Notes -->
+    <div class="mb-3">
+      <label class="form-label">Notes</label>
+
+      <div formArrayName="notes">
+        @for(note of notes.controls; track $index){
+          <div class="input-group mb-2">
+            <span class="input-group-text">Note {{ $index + 1 }}</span>
+            <input class="form-control" [formControlName]="$index">
+            <button type="button" class="btn btn-danger" (click)="removeNote($index)">X</button>
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addNote()">
+        + Ajouter note
+      </button>
+    </div>
+
+    <!-- Diagnostics -->
+    <div class="mb-3">
+      <label class="form-label">Diagnostics</label>
+
+      <div formArrayName="diagnostics">
+        @for(d of diagnostics.controls; track $index){
+          <div [formGroupName]="$index" class="border p-3 rounded mb-2">
+
+            <label class="form-label">Description</label>
+            <input class="form-control mb-2" formControlName="description">
+
+            <label class="form-label">Code</label>
+            <input class="form-control" formControlName="code">
+
+            <button type="button" class="btn btn-danger btn-sm mt-2" (click)="removeDiagnostic($index)">
+              Supprimer
+            </button>
+
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addDiagnostic()">
+        + Ajouter diagnostic
+      </button>
+    </div>
+
+    <!-- Ordonnances -->
+    <div class="mb-3">
+      <label class="form-label">Ordonnances</label>
+
+      <div formArrayName="ordonnances">
+        @for(o of ordonnances.controls; track $index; let i = $index){
+          <div [formGroupName]="i" class="border p-3 rounded mb-2">
+
+            <p class="fw-bold mb-2">Ordonnance {{ i + 1 }}</p>
+
+            <div formArrayName="medicaments">
+              @for(m of getMedicaments(i).controls; track $index; let j = $index){
+                <div class="input-group mb-2">
+                  <span class="input-group-text">Médicament {{ j + 1 }}</span>
+                  <input class="form-control" [formControlName]="j">
+                  <button class="btn btn-danger" type="button" (click)="removeMedicament(i,j)">X</button>
+                </div>
+              }
+            </div>
+
+            <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addMedicament(i)">
+              + Médicament
+            </button>
+
+            <button type="button" class="btn btn-danger btn-sm mt-2" (click)="removeOrdonnance(i)">
+              Supprimer ordonnance
+            </button>
+
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addOrdonnance()">
+        + Ajouter ordonnance
+      </button>
+    </div>
+
+    <!-- Traitements -->
+    <div class="mb-3">
+      <label class="form-label">Traitements</label>
+
+      <div formArrayName="traitements">
+        @for(t of traitements.controls; track $index; let i = $index){
+          <div [formGroupName]="i" class="border p-3 rounded mb-2">
+
+            <p class="fw-bold mb-2">Traitement {{ i + 1 }}</p>
+
+            <label class="form-label">Description</label>
+            <input class="form-control mb-2" formControlName="description">
+
+            <label class="form-label">Date début</label>
+            <input type="date" class="form-control mb-2" formControlName="dateDebut">
+
+            <label class="form-label">Date fin</label>
+            <input type="date" class="form-control mb-2" formControlName="dateFin">
+
+            <label class="form-label">Statut</label>
+            <select class="form-select" formControlName="statut">
+              <option value="EN_COURS">EN_COURS</option>
+              <option value="TERMINE">TERMINE</option>
+            </select>
+
+            <button type="button" class="btn btn-danger btn-sm mt-2" (click)="removeTraitement(i)">
+              Supprimer
+            </button>
+
+          </div>
+        }
+      </div>
+
+      <button type="button" class="btn btn-outline-primary btn-sm" (click)="addTraitement()">
+        + Ajouter traitement
+      </button>
+    </div>
+
+    <!-- Submit -->
+    <button class="btn btn-success w-100 mt-3">
+      Enregistrer
+    </button>
+
+  </form>
+
+</div>

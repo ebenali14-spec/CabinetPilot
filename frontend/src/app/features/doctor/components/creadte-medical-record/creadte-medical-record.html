@@ -1,0 +1,130 @@
+<!-- create-dossier.component.html -->
+<div class="container py-4">
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h4 class="mb-4">Créer un dossier médical </h4>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <!-- Groupe sanguin -->
+      <div class="mb-3">
+  <label class="form-label">Groupe sanguin</label>
+
+  <select class="form-select"
+          formControlName="groupeSanguin"
+          [class.is-invalid]="helper.isInvalid(form,'groupeSanguin')">
+
+    <option value="">-- Choisir --</option>
+    <option value="A+">A+</option>
+    <option value="A-">A-</option>
+    <option value="B+">B+</option>
+    <option value="B-">B-</option>
+    <option value="AB+">AB+</option>
+    <option value="AB-">AB-</option>
+    <option value="O+">O+</option>
+    <option value="O-">O-</option>
+
+  </select>
+
+  <div class="invalid-feedback">
+    {{ helper.getError(form,'groupeSanguin') }}
+  </div>
+</div>
+
+        <!-- ALLERGIES -->
+        <div class="mb-4">
+          <label class="form-label">Allergies</label>
+
+          <div formArrayName="allergies">
+            @for (a of allergies.controls; track i; let i = $index) {
+              <div class="d-flex gap-2 mb-2">
+                <input type="text" class="form-control"
+                       [formControlName]="i">
+                <button type="button" class="btn btn-danger btn-sm"
+                        (click)="removeAllergie(i)">X</button>
+              </div>
+            }
+          </div>
+
+          <button type="button" class="btn btn-outline-primary btn-sm"
+                  (click)="addAllergie()">+ Ajouter allergie</button>
+        </div>
+
+        <!-- ANTECEDENTS -->
+        <div class="mb-4">
+          <label class="form-label">Antécédents médicaux</label>
+
+          <div formArrayName="antecedentsMedicaux">
+            @for (a of antecedents.controls; track i; let i = $index) {
+              <div class="d-flex gap-2 mb-2">
+                <input type="text" class="form-control"
+                       [formControlName]="i">
+                <button type="button" class="btn btn-danger btn-sm"
+                        (click)="removeAntecedent(i)">X</button>
+              </div>
+            }
+          </div>
+
+          <button type="button" class="btn btn-outline-primary btn-sm"
+                  (click)="addAntecedent()">+ Ajouter antécédent</button>
+        </div>
+
+        <!-- MALADIES -->
+        <div class="mb-4">
+          <label class="form-label">Maladies chroniques</label>
+
+          <div formArrayName="maladiesChroniques">
+            @for (m of maladies.controls; track i; let i = $index) {
+              <div class="d-flex gap-2 mb-2">
+                <input type="text" class="form-control"
+                       [formControlName]="i">
+                <button type="button" class="btn btn-danger btn-sm"
+                        (click)="removeMaladie(i)">X</button>
+              </div>
+            }
+          </div>
+
+          <button type="button" class="btn btn-outline-primary btn-sm"
+                  (click)="addMaladie()">+ Ajouter maladie</button>
+        </div>
+
+        <!-- BUTTONS -->
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
+            Enregistrer
+          </button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+   <!-- Toast succès -->
+  @if (successmsg) {
+    <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ successmsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="successmsg=''"></button>
+      </div>
+    </div>
+  }
+
+  <!-- Toast erreur -->
+  @if (errorMsg) {
+    <div class="toast show align-items-center text-bg-danger border-0 mb-2 " role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  }
+
+</div>
+
+ 

@@ -1,0 +1,163 @@
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h3 class="mb-0">Dossier Patient</h3>
+    <button class="btn btn-outline-secondary" onclick="history.back()">Retour</button>
+  </div>
+
+  <!-- Pas de dossier médical -->
+  @if(!dossier) {
+    <div class="alert alert-warning d-flex justify-content-between align-items-center">
+      <span>Ce patient n'a pas encore de dossier médical.</span>
+      <button class="btn btn-primary btn-sm" [routerLink]="[createCHemin(),idPatient]">Créer le dossier</button>
+    </div>
+
+   
+    
+
+  }
+
+
+  @if(dossier) {
+
+    <!-- Infos patient -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Informations personnelles</h5>
+        <div class="row g-2">
+          <div class="col-md-4">
+            <p class="mb-1"><strong>Nom :</strong> {{dossier.nom}} </p>
+            <p class="mb-1"><strong>Prénom :</strong> {{dossier.prenom}} </p>
+            <p class="mb-1"><strong>Email :</strong> {{dossier.email}} </p>
+          </div>
+          <div class="col-md-4">
+            <p class="mb-1"><strong>Téléphone :</strong> {{dossier.telephone}}  </p>
+            <p class="mb-1"><strong>Date de naissance :</strong> {{dossier.dateNaissance}} </p>
+            <p class="mb-1"><strong>Sexe :</strong> {{dossier.sexe}} </p>
+          </div>
+          <div class="col-md-4">
+            <p class="mb-1"><strong>Adresse :</strong> {{dossier.adresse}} </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Infos médicales -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <h5 class="card-title mb-3">Informations médicales</h5>
+        <div class="row g-2">
+          <div class="col-md-3">
+            <p class="mb-1"><strong>Groupe sanguin :</strong> {{dossier.groupeSanguin}} </p>
+          </div> 
+          <div class="col-md-3">
+            <p class="mb-1"><strong>Allergies :</strong></p>
+            @if(dossier.allergies.length===0){
+            <span class="badge bg-success me-1"> Pas d'allergies </span>
+            }@else{
+           @for(a of dossier.allergies ;track $index){
+            <span class="badge bg-danger me-1"> {{a}} </span>
+          } }
+          </div>
+          <div class="col-md-3">
+            <p class="mb-1"><strong>Antécédents :</strong></p>
+             @if(dossier.antecedentsMedicaux.length===0){
+            <span class="badge bg-success me-1"> Pas d'antécédents médicaux </span>
+            }@else{
+           @for(a of dossier.antecedentsMedicaux ;track $index){
+            <span class="badge bg-warning text-dark me-1"> {{a}} </span>
+          } }
+          </div>
+          <div class="col-md-3">
+            <p class="mb-1"><strong>Maladies chroniques :</strong></p>
+ @if(dossier.maladiesChroniques.length===0){
+            <span class="badge bg-success me-1"> Pas de maladies chroniques </span>
+            }@else{
+           @for(a of dossier.maladiesChroniques ;track $index){
+            <span class="badge bg-secondary me-1"> {{a}} </span>
+          } }
+
+           </div>
+        </div>
+      </div>
+    </div>
+<!-- Liste rendez-vous -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h5 class="mb-0">Rendez-vous</h5>
+</div>
+
+<div class="row g-3 mb-4">
+
+  @if(appointments.length === 0){
+    <div class="col-12">
+      <div class="d-flex flex-column align-items-center justify-content-center p-4 bg-light rounded-3 border border-dashed text-secondary">
+        <div class="mb-2">
+          <i class="bi bi-calendar-x fs-2 opacity-50"></i>
+        </div>
+        <p class="mb-0 fw-medium">Aucun rendez-vous</p>
+        <small class="text-muted">Les rendez-vous apparaîtront ici.</small>
+      </div>
+    </div>
+  } @else {
+    @for(rdv of appointments; track $index){
+      <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+          <div class="card-body">
+            <p class="mb-1"><strong>Date :</strong> {{rdv.date}}</p>
+            <p class="mb-2">
+              <strong>Statut :</strong>
+              <span class="badge bg-secondary m-1">{{rdv.statut}}</span>
+            </p>
+
+            <div class="mt-3">
+      @if(getState()==='doctor'){
+              <button 
+  class="btn btn-success btn-sm w-100"
+  [routerLink]="['/doc/medicalRec/consultations/new/patient', rdv.idPatient, 'rdv', rdv.id]">
+  Créer consultation
+</button>}
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  }
+
+</div>
+    <!-- Liste consultations -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="mb-0">Consultations</h5>
+     
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+        @if(dossier.consultations.length==0){
+        <div class="d-flex flex-column align-items-center justify-content-center p-4 bg-light rounded-3 border border-dashed text-secondary">
+  <div class="mb-2">
+    <i class="bi bi-folder2-open fs-2 opacity-50"></i>
+  </div>
+  <p class="mb-0 fw-medium">Aucune consultation enregistrée</p>
+  <small class="text-muted">L'historique des visites apparaîtra ici.</small>
+</div>
+        }@else{
+        @for(c of dossier.consultations ; track $index){
+        <div class="card shadow-sm p-1 m-1">
+          <div class="card-body">
+            <p class="mb-1"><strong>Date :</strong> {{c.date}} </p>
+            <p class="mb-1"><strong>Motif :</strong> {{c.motif}} </p>
+
+            <div class="mt-3">
+              <button class="btn btn-outline-primary btn-sm w-100">Voir détails</button>
+            </div>
+          </div>
+        </div>} }
+      </div>
+
+
+    </div>
+  }
+
+</div>

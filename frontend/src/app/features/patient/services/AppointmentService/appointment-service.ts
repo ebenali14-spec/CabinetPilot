@@ -15,6 +15,9 @@ export class AppointmentService {
    getAllAppointmentsByPatientId( id:number):Observable<AppointmentDTO[]>{
     return this.http.get<AppointmentDTO[]>(URL+"/patient/"+id);
    }
+   getAllApointments():Observable<AppointmentDTO[]>{
+    return this.http.get<AppointmentDTO[]>(URL+"/all");
+   }
 
   
 }
