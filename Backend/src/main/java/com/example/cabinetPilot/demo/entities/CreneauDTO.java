@@ -4,17 +4,27 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class CreneauDTO {
+    private int idDTO;
     private int doctorId;
     private LocalDate jour;
     private LocalTime heureDebut;
     private LocalTime heureFin;
-    private int duree;   // durée consultation en minutes
-    private int pause;
+    private int duree;
+    private boolean disponible;
+
 
     public CreneauDTO() {
     }
+    public CreneauDTO(Creneau creneau) {
+        this.doctorId = creneau.getDoctor().getIdUser();
+        this.idDTO=creneau.getId();
+        this.jour = creneau.getDateHeure().toLocalDate();
+        this.heureDebut = creneau.getDateHeure().toLocalTime();
+        this.disponible= creneau.isDisponible();
 
-
+        this.duree = creneau.getDuree();
+        this.heureFin = this.heureDebut.plusMinutes(this.duree);
+    }
 
     public int getDoctorId() {
         return doctorId;
@@ -56,20 +66,19 @@ public class CreneauDTO {
         this.jour = jour;
     }
 
-    public int getPause() {
-        return pause;
+    public int getIdDTO() {
+        return idDTO;
     }
 
-    public void setPause(int pause) {
-        this.pause = pause;
+    public void setIdDTO(int idDTO) {
+        this.idDTO = idDTO;
     }
 
-    public CreneauDTO(int doctorId, int duree, LocalTime heureDebut, LocalTime heureFin, LocalDate jour, int pause) {
-        this.doctorId = doctorId;
-        this.duree = duree;
-        this.heureDebut = heureDebut;
-        this.heureFin = heureFin;
-        this.jour = jour;
-        this.pause = pause;
+    public boolean isDisponible() {
+        return disponible;
+    }
+
+    public void setDisponible(boolean disponible) {
+        this.disponible = disponible;
     }
 }

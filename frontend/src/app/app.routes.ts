@@ -28,6 +28,7 @@ import { authGuard } from './auth-guard';
 import { StaffList } from './features/doctor/components/staff-list/staff-list';
 import { StaffAdd } from './features/doctor/components/staff-add/staff-add';
 import { StaffDetails } from './features/doctor/components/staff-details/staff-details';
+import { NewCreneau } from './features/staff/components/new-creneau/new-creneau';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,canActivate:[authGuard],children:[        
@@ -60,6 +61,7 @@ export const routes: Routes = [
         ]},
         {path:"Rdvs",title:"Rendez-vous",component:RdvList},
         {path:"availability",title:"Crénaux",component:Availability},
+        {path:"availability/new",title:"nouveau creneau",component:NewCreneau},
 
         { path: '', redirectTo: 'dash',pathMatch:"full" }
     ]},
@@ -70,7 +72,7 @@ export const routes: Routes = [
         {path:"medicalRec",title:"Dossier médical",component:MedicalRecordPatient},
         { path: "medicalRec/consultations/:cid", component: ConsultationDetailsPatient },
         {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient},
-            {path:"newRdv",title:"Nouveau rdv",component:NewRdv},
+            {path:"rdvs/newRdv",title:"Nouveau rdv",component:NewRdv},
         {path:"rdvs/:rid",title:"Details rdv",component:RdvDetailsPatient},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
         { path: '', redirectTo: 'dash',pathMatch:"full" }

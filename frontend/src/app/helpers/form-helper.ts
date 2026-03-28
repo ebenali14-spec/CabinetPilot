@@ -16,6 +16,21 @@ export class FormHelper {
     if (control.errors['futureDate']) return control.errors['futureDate'];
     if (control.errors['tooOld']) return control.errors['tooOld'];
     if(control.errors["pattern"] && field=="telephone" ) return "Le numéro de téléphone doit contenir uniquement des chiffres (8 chiffres)"
+    // Nouveaux blocs pour le creneauDateValidator
+if (control.errors['pastDate']) {
+    return control.errors['pastDate'];
+}
+
+if (control.errors['tooFar']) {
+    return control.errors['tooFar'];
+}
+
+if (control.errors['invalidDate']) {
+    // Si c'est un booléen true, on renvoie un message par défaut, sinon la chaîne
+    return typeof control.errors['invalidDate'] === 'string' 
+        ? control.errors['invalidDate'] 
+        : 'Date invalide';
+}
 
     return 'Champ invalide';
 

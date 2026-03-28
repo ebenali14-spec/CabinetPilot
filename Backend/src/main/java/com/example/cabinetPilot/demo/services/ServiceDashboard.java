@@ -33,4 +33,9 @@ public class ServiceDashboard implements IserviceDashboard {
         return new PatientDashboardDTO(patient.getNom(), totAppointments, patient.getPrenom(), prochainRdv);
 
     }
+
+    @Override
+    public int getdocId() {
+        return doctorRepository.findAll().get(0).getIdUser();
+    }
 }

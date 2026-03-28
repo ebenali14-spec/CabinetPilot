@@ -11,6 +11,9 @@ export class DashboardServiceAllUsers {
   getPatientDash(id:number):Observable<any>{
     return this.http.get<any>(URL+"/patient/"+id)
   }
+  getDoctorId():Observable<number>{
+    return this.http.get<number>(URL+"/docId")
+  }
 
   
 }

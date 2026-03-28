@@ -1,0 +1,100 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-4 border rounded shadow-sm bg-light">
+
+  <div class="mb-3">
+    <label class="form-label font-weight-bold">ID du Docteur</label>
+    <input type="number" 
+    readonly
+           formControlName="doctorId" 
+           class="form-control"
+           [class.is-invalid]="helper.isInvalid(form, 'doctorId')">
+    @if (helper.isInvalid(form, 'doctorId')) {
+      <div class="invalid-feedback">{{ helper.getError(form, 'doctorId') }}</div>
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label font-weight-bold">Jour du créneau</label>
+    <input type="date" 
+           formControlName="jour" 
+           class="form-control"
+           [class.is-invalid]="helper.isInvalid(form, 'jour')">
+    @if (helper.isInvalid(form, 'jour')) {
+      <div class="invalid-feedback">{{ helper.getError(form, 'jour') }}</div>
+    }
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label font-weight-bold">Heure de début</label>
+      <input type="time" 
+             formControlName="heureDebut" 
+             class="form-control"
+             [class.is-invalid]="helper.isInvalid(form, 'heureDebut')">
+      @if (helper.isInvalid(form, 'heureDebut')) {
+        <div class="invalid-feedback">{{ helper.getError(form, 'heureDebut') }}</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label font-weight-bold">Heure de fin</label>
+      <input type="time" 
+             formControlName="heureFin" 
+             class="form-control"
+             [class.is-invalid]="helper.isInvalid(form, 'heureFin')">
+      @if (helper.isInvalid(form, 'heureFin')) {
+        <div class="invalid-feedback">{{ helper.getError(form, 'heureFin') }}</div>
+      }
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6 mb-3">
+      <label class="form-label font-weight-bold">Durée (min)</label>
+      <input type="number" 
+             formControlName="duree" 
+             class="form-control"
+             placeholder="ex: 30"
+             [class.is-invalid]="helper.isInvalid(form, 'duree')">
+      @if (helper.isInvalid(form, 'duree')) {
+        <div class="invalid-feedback">{{ helper.getError(form, 'duree') }}</div>
+      }
+    </div>
+
+    <div class="col-md-6 mb-3">
+      <label class="form-label font-weight-bold">Pause (min)</label>
+      <input type="number" 
+             formControlName="pause" 
+             class="form-control"
+             placeholder="ex: 10"
+             [class.is-invalid]="helper.isInvalid(form, 'pause')">
+      @if (helper.isInvalid(form, 'pause')) {
+        <div class="invalid-feedback">{{ helper.getError(form, 'pause') }}</div>
+      }
+    </div>
+  </div>
+
+  <div class="d-grid gap-2">
+    <button type="submit" [disabled]="form.invalid" class="btn btn-primary mt-3">
+      Générer les créneaux
+    </button>
+  </div>
+
+</form>
+   @if (errorMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-danger mb-0" role="alert">
+            {{ errorMsg }}
+          </div>
+        </div>
+      </div>
+    }
+    @if (successMsg) {
+      <div class="row justify-content-center mt-3">
+        <div class="col-md-6">
+          <div class="alert alert-success mb-0" role="alert">
+            {{ successMsg }}
+          </div>
+        </div>
+      </div>
+    }

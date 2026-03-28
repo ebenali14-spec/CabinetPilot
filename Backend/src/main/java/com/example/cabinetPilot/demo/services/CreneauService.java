@@ -1,8 +1,6 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.entities.Creneau;
-import com.example.cabinetPilot.demo.entities.CreneauGenerateDTO;
-import com.example.cabinetPilot.demo.entities.Doctor;
+import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.repositories.CreneauRepository;
 import com.example.cabinetPilot.demo.repositories.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +9,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class CreneauService implements ICreneauService {
@@ -19,7 +18,7 @@ public class CreneauService implements ICreneauService {
     @Autowired
     CreneauRepository creneauRepository;
     @Override
-    public List<Creneau> generateCreneaux(CreneauGenerateDTO dto) {
+    public List<CreneauDTO> generateCreneaux(CreneauGenerateDTO dto) {
         Doctor doctor=doctorRepository.findById(dto.getDoctorId()).orElseThrow(()->new RuntimeException("Médecin non trouvé"));
         List<Creneau> creneaux=new ArrayList<>();
         LocalDateTime current = LocalDateTime.of(dto.getJour(), dto.getHeureDebut());
@@ -33,6 +32,22 @@ public class CreneauService implements ICreneauService {
             c.setDoctor(doctor);
             creneaux.add(c);
             current=current.plusMinutes(dto.getDuree()+dto.getPause());
-        } return creneauRepository.saveAll(creneaux);
+        } return creneauRepository.saveAll(creneaux) .stream()
+                .map(CreneauDTO::new)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<CreneauDTO> getAllCreneaux() {
+        return creneauRepository.findAll().stream().map(CreneauDTO::new)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public void updateDisponibilite(ChangeDispoCreneau dto) {
+        Creneau creneau = creneauRepository.findById(dto.getIdDTO())
+                .orElseThrow(() -> new RuntimeException("Créneau non trouvé"));
+        creneau.setDisponible(dto.isDisponible());
+        creneauRepository.save(creneau);
     }
 }

@@ -22,4 +22,8 @@ public class DashboardController {
         }
 
     }
+    @GetMapping("/docId")
+    public int getDocID(){
+        return serviceDashboard.getdocId();
+    }
 }

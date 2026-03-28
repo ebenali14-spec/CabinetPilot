@@ -25,11 +25,10 @@ public class Appointment {
     @JoinColumn(name="creneau_id")
     private Creneau creneau;
 
-    public Appointment(Creneau creneau, LocalDateTime date, Doctor doctor, int id, Patient patient, AppointmentStatus statut) {
+    public Appointment(Creneau creneau, LocalDateTime date, Doctor doctor, Patient patient, AppointmentStatus statut) {
         this.creneau = creneau;
         this.date = date;
         this.doctor = doctor;
-        this.id = id;
         this.patient = patient;
         this.statut = statut;
     }
@@ -52,6 +51,9 @@ public class Appointment {
 
     public Doctor getDoctor() {
         return doctor;
+    }
+
+    public Appointment() {
     }
 
     public void setDoctor(Doctor doctor) {

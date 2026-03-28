@@ -1,0 +1,46 @@
+package com.example.cabinetPilot.demo.services;
+
+import com.example.cabinetPilot.demo.entities.*;
+import com.example.cabinetPilot.demo.enums.AppointmentStatus;
+import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
+import com.example.cabinetPilot.demo.repositories.CreneauRepository;
+import com.example.cabinetPilot.demo.repositories.DoctorRepository;
+import com.example.cabinetPilot.demo.repositories.PatientRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AppointmentService implements IAppointmentService {
+    @Autowired
+    AppointmentRepository appointmentRepository;
+    @Autowired
+    DoctorRepository doctorRepository;
+    @Autowired
+    PatientRepository patientRepository;
+    @Autowired
+    CreneauRepository creneauRepository;
+
+    @Override
+    public Appointment createAppointment(AppointmentCreateDTO dto) {
+        Doctor doctor=doctorRepository.findById(dto.getIdDoctor()).orElseThrow(()->new RuntimeException("Doctor non trouvé"));
+        Patient patient=patientRepository.findById(dto.getIdPatient()).orElseThrow(()->new RuntimeException("Patient non trouvé"));
+        Creneau creneau=creneauRepository.findById(dto.getIdCreneau()).orElseThrow(()->new RuntimeException("Créneau non trouvé"));
+        if(! creneau.isDisponible())
+            throw new RuntimeException("Créneau non disponible");
+        Appointment appointment=new Appointment(creneau,creneau.getDateHeure(),doctor,patient, AppointmentStatus.CONFIRME);
+        creneau.setDisponible(false);
+        creneauRepository.save(creneau);
+        return appointmentRepository.save(appointment);
+    }
+
+    @Override
+    public List<AppointmentDTO> getAppointmentsByIdPatient(int id) {
+        return appointmentRepository.findAllByPatient_IdUser(id).stream()
+                .map(AppointmentDTO::new) // Utilise le constructeur AppointmentDTO(Appointment a)
+                .toList();
+
+
+    }
+}

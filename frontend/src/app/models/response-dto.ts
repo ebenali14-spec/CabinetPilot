@@ -3,3 +3,8 @@ export interface ResponseDTO<T=any> {
   message: string;
   data: T;
 }
+export interface ResDTO {
+
+  message: string;
+
+}

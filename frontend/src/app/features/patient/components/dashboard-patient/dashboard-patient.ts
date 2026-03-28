@@ -4,11 +4,11 @@ import { AuthService } from '../../../visitor/services/authSerivce/auth-service'
 import { User } from '../../../../models/user';
 import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardServiceAllUsers/dashboard-service-all-users';
 import { DashboardDTO } from '../../../../models/dashboard-dto';
-import { LowerCasePipe } from '@angular/common';
+import { DatePipe, LowerCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-dashboard-patient',
-  imports: [RouterLink,LowerCasePipe],
+  imports: [RouterLink,LowerCasePipe,DatePipe],
   templateUrl: './dashboard-patient.html',
   styleUrl: './dashboard-patient.css',
 })

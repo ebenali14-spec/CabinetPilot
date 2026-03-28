@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from "@angular/router";
+import { get } from 'http';
 
 @Component({
   selector: 'app-header-nav',
@@ -16,7 +17,10 @@ getState() {
   }
   logout() {
   localStorage.clear();
+  if(this.getState()==="visiteur")
   this.router.navigate(['public/loginPatients']);
+else   this.router.navigate(['public/loginAdmin']);
+
 }
 goHome() {
  

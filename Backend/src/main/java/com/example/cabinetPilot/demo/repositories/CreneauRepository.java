@@ -9,8 +9,9 @@ import java.util.List;
 
 @Repository
 public interface CreneauRepository extends JpaRepository<Creneau,Integer> {
-    List<Creneau> findDisponibleTrue();
+    List<Creneau> findByDisponibleTrue();
 
-    List<Creneau> findDateHeureAfter(LocalDateTime now);
+    List<Creneau> findByDateHeureAfter(LocalDateTime now);
+    List<Creneau> findByDateHeureBefore(LocalDateTime now);
 }
 

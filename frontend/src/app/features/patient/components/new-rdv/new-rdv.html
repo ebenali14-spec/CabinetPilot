@@ -1,1 +1,67 @@
-<p>new-rdv works!</p>
+<div class="container mt-3">
+
+  <h4 class="mb-3">Choisir un créneau</h4>
+
+  <!-- Liste des créneaux -->
+  <div class="row">
+
+    @for (c of listCreneauxDispo; track c.idDTO) {
+      <div class="col-md-4 mb-3">
+
+        <div class="card p-3 shadow-sm text-center">
+
+          <!-- Jour -->
+          <div class="fw-bold">
+            {{ c.jour | date:'fullDate' }}
+          </div>
+
+          <!-- Heure -->
+          <div class="mt-1">
+            {{ c.heureDebut.slice(0,5) }} - {{ c.heureFin.slice(0,5) }}
+          </div>
+
+          <!-- Durée -->
+          <div class="small text-muted">
+            {{ c.duree }} min
+          </div>
+
+          <!-- Bouton -->
+          <button 
+            class="btn btn-primary mt-2"
+            (click)="prendreRdv(c)">
+            Prendre RDV
+          </button>
+
+        </div>
+
+      </div>
+    }
+
+  </div>
+  
+  <!-- Toast succès -->
+  @if (sucessMsg) {
+    <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ sucessMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="sucessMsg=''"></button>
+      </div>
+    </div>
+  }
+
+  <!-- Toast erreur -->
+  @if (errorMsg) {
+    <div class="toast show align-items-center text-bg-danger border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  }
+
+
+</div>

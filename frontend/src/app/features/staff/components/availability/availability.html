@@ -1,1 +1,94 @@
-<p>availability works!</p>
+<div class="container mt-3">
+
+  <!-- Bouton ajouter -->
+  <div class="mb-3 text-end">
+    <a routerLink="/staff/availability/new" class="btn btn-primary">
+      + Ajouter créneaux
+    </a>
+  </div>
+
+  <!-- Liste par jour -->
+  @for (day of groupedCreneaux | keyvalue; track day.key) {
+
+    <!-- Jour -->
+    <h5 class="mt-4 mb-2 border-bottom pb-1">
+      {{ day.key | date:'fullDate' }}
+    </h5>
+
+    <!-- Grid -->
+    <div class="row">
+
+      @for (c of day.value; track c.idDTO) {
+        <div class="col-md-4 mb-3">
+
+          <div class="card p-2 shadow-sm text-center">
+
+            <!-- Heure -->
+            <div class="fw-bold">
+              {{ c.heureDebut.slice(0, 5) }} - {{ c.heureFin.slice(0, 5) }}
+            </div>
+
+            <!-- Durée -->
+            <div class="d-flex justify-content-center gap-3">
+            <div class="small text-muted">
+              {{ c.duree }} min
+            </div>
+<span 
+    class="badge" 
+    [class.bg-success]="c.disponible"
+    [class.bg-secondary]="!c.disponible">
+    {{ c.disponible ? 'Disponible' : 'Indisponible' }}
+  </span>
+          </div>
+            <!-- Bouton dispo -->
+           <div class="mt-2 text-center">
+
+ 
+  
+
+  <!-- Bouton toggle -->
+  <button class="btn btn-sm btn-outline-primary ms-2"
+          (click)="toggleDisponibilite(c)">
+    {{ c.disponible ? 'Rendre indisponible' : 'Rendre disponible' }}
+  </button>
+
+</div>
+
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  }
+
+</div>
+<!-- Toast container -->
+<div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1050;">
+
+  <!-- Toast succès -->
+  @if (sucessMsg) {
+    <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ sucessMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="sucessMsg=''"></button>
+      </div>
+    </div>
+  }
+
+  <!-- Toast erreur -->
+  @if (errorMsg) {
+    <div class="toast show align-items-center text-bg-danger border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  }
+
+</div>
