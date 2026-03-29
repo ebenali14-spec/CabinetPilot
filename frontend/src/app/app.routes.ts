@@ -7,12 +7,10 @@ import { SignIn } from './features/visitor/components/sign-in/sign-in';
 import { DashboardPatient } from './features/patient/components/dashboard-patient/dashboard-patient';
 import { MedicalRecordPatient } from './features/patient/components/medical-record-patient/medical-record-patient';
 import { DashboardDoc } from './features/doctor/components/dashboard-doc/dashboard-doc';
-import { Agenda } from './features/sharedMedicals/components/agenda/agenda';
 import { PatientList } from './features/doctor/components/patient-list/patient-list';
 import { RdvList } from './features/doctor/components/rdv-list/rdv-list';
 import { Availability } from './features/staff/components/availability/availability';
 import { PatientDetails } from './features/sharedMedicals/components/patient-details/patient-details';
-import { ConsultationDetails } from './features/sharedMedicals/components/consultation-details/consultation-details';
 import { RdvListPatient } from './features/patient/components/rdv-list-patient/rdv-list-patient';
 import { NewRdv } from './features/patient/components/new-rdv/new-rdv';
 import { RdvDetailsPatient } from './features/patient/components/rdv-details-patient/rdv-details-patient';
@@ -31,6 +29,7 @@ import { StaffDetails } from './features/doctor/components/staff-details/staff-d
 import { NewCreneau } from './features/staff/components/new-creneau/new-creneau';
 import { MedicalRecordDoc } from './features/doctor/components/medical-record-doc/medical-record-doc';
 import { CreadteMedicalRecord } from './features/doctor/components/creadte-medical-record/creadte-medical-record';
+import { DetailsCOnsultation } from './features/sharedMedicals/components/details-consultation/details-consultation';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,canActivate:[authGuard],children:[        
@@ -38,8 +37,7 @@ export const routes: Routes = [
         {path:"profil",title:"Parametres profil",component:GestionProfil},
         {path:"staff",title:"Votre staff",component:StaffList},
         {path:"staff/add",title:"Votre staff",component:StaffAdd},
-        {path:"staff/:id",title:"Détails staff",component:StaffDetails},
-        {path:"agenda",title:"Agenda",component:Agenda},
+        {path:"staff/:id",title:"Détails staff",component:StaffDetails}
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails}
         
@@ -51,7 +49,7 @@ export const routes: Routes = [
         {path:"medicalRec/new/:idPatient",title:"creation dossier",component:CreadteMedicalRecord},
         {path:"medicalRec/:idPatient",title:'Dossier Medical',component:MedicalRecordDoc},
         {path: "medicalRec/consultations/new/patient/:idPatient/rdv/:idRdv", title: "Nouvelle consultation", component: ConsultationAdd},
-        {path:"medicalRec/consultations/:cid",title:"Détail consultation",component:ConsultationDetails},
+        {path:"medicalRec/consultations/:cid",title:"Détail consultation",component:DetailsCOnsultation},
         
         { path: '', redirectTo: 'dash',pathMatch:"full" }
 ]},
@@ -60,14 +58,13 @@ export const routes: Routes = [
     {path:"staff",component:StaffLayout,canActivate:[authGuard],children:[
         {path:"dash",title:"Dashboard",component:DashStaff},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
-           {path:"agenda",title:"Agenda",component:Agenda},
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails},
         {path:"Rdvs",title:"Rendez-vous",component:RdvList},
         {path:"medicalRec/new/:idPatient",title:"creation dossier",component:CreadteMedicalRecord},
         {path:"medicalRec/:idPatient",title:'Dossier Medical',component:MedicalRecordDoc},
         {path: "medicalRec/consultations/new/patient/:idPatient/rdv/:idRdv", title: "Nouvelle consultation", component: ConsultationAdd},
-        {path:"medicalRec/consultations/:cid",title:"Détail consultation",component:ConsultationDetails},
+        {path:"medicalRec/consultations/:cid",title:"Détail consultation",component:DetailsCOnsultation},
         
         {path:"availability",title:"Crénaux",component:Availability},
         {path:"availability/new",title:"nouveau creneau",component:NewCreneau},
