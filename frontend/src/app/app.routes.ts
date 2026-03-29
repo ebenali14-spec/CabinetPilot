@@ -37,7 +37,7 @@ export const routes: Routes = [
         {path:"profil",title:"Parametres profil",component:GestionProfil},
         {path:"staff",title:"Votre staff",component:StaffList},
         {path:"staff/add",title:"Votre staff",component:StaffAdd},
-        {path:"staff/:id",title:"Détails staff",component:StaffDetails}
+        {path:"staff/:id",title:"Détails staff",component:StaffDetails},
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails}
         

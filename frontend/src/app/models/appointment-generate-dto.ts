@@ -11,3 +11,9 @@ export interface AppointmentDTO {
   prenomDoctor: string;
    idPatient?:number
 }
+export interface modifyDossier{
+    groupeSanguin: string;
+  allergies: string[];
+  antecedentsMedicaux: string[];
+  maladiesChroniques: string[];
+}

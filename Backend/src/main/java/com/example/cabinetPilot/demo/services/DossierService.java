@@ -68,5 +68,17 @@ public class DossierService implements IDossierService {
 
     }
 
+    @Override
+    public DossierMedical updateInfos(ModifyDossierDTO m, int idDossier) {
+        DossierMedical dossier = dossierRepository.findById(idDossier)
+                .orElseThrow(() -> new RuntimeException("Dossier non trouvé"));
+
+        dossier.setGroupeSanguin(m.getGroupeSanguin());
+        dossier.setAllergies(m.getAllergies());
+        dossier.setAntecedentsMedicaux(m.getAntecedentsMedicaux());
+        dossier.setMaladiesChroniques(m.getMaladiesChroniques());
+
+        return dossierRepository.save(dossier);
+    }
 
 }

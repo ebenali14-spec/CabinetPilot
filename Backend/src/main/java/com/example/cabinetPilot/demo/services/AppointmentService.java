@@ -38,7 +38,7 @@ public class AppointmentService implements IAppointmentService {
     @Override
     public List<AppointmentDTO> getAppointmentsByIdPatient(int id) {
         return appointmentRepository.findAllByPatient_IdUser(id).stream()
-                .map(AppointmentDTO::new) // Utilise le constructeur AppointmentDTO(Appointment a)
+                .map(AppointmentDTO::new)
                 .toList();
 
 

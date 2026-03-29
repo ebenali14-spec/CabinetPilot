@@ -4,6 +4,7 @@ import { ResDTO } from '../../../../models/response-dto';
 import { HttpClient } from '@angular/common/http';
 import { CreadteMedicalRecord } from '../../components/creadte-medical-record/creadte-medical-record';
 import { CreateDossierDTO, MedicalRec } from '../../../../models/medical-rec';
+import { modifyDossier } from '../../../../models/appointment-generate-dto';
 const URL="http://localhost:8090/dossier"
 @Injectable({
   providedIn: 'root',
@@ -15,5 +16,8 @@ export class MedicalRecService {
   }
   getMedicalRec(idPatient:number):Observable<MedicalRec>{
     return this.http.get<MedicalRec>(URL+"/patient/"+idPatient)
+  }
+  updateMedicalRec(idDossier: number,m:modifyDossier):Observable<ResDTO>{
+    return this.http.post<ResDTO>(URL+"/update/"+idDossier,m)
   }
 }

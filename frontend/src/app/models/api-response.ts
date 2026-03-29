@@ -3,3 +3,9 @@ export interface ApiResponse {
       role:string;
      id:number;
 }
+export interface ModifyDossier{
+     groupeSanguin: string;
+  allergies: string[];
+  antecedentsMedicaux: string[];
+  maladiesChroniques: string[];
+}

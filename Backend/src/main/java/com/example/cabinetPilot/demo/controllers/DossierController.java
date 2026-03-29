@@ -2,6 +2,7 @@ package com.example.cabinetPilot.demo.controllers;
 
 import com.example.cabinetPilot.demo.entities.CreateDossierDTO;
 import com.example.cabinetPilot.demo.entities.DossierMedical;
+import com.example.cabinetPilot.demo.entities.ModifyDossierDTO;
 import com.example.cabinetPilot.demo.entities.ResDTO;
 import com.example.cabinetPilot.demo.services.IDossierService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,5 +35,15 @@ public class DossierController {
             } catch (RuntimeException e) {
                 return ResponseEntity.status(400).body(new ResDTO(e.getMessage()));
             }
+        }
+        @PostMapping("/update/{id}")
+    public ResponseEntity<ResDTO> updateDossier(@RequestBody  ModifyDossierDTO dto,@PathVariable("id") int id){
+            try{
+                DossierMedical d=dossierService.updateInfos(dto,id);
+                return ResponseEntity.ok(new ResDTO("Modifié avec success"));
+            }catch (RuntimeException e){
+                return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
+            }
+
         }
     }
