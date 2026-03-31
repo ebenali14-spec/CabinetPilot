@@ -3,7 +3,29 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="mb-0">Mes rendez-vous</h3>
+@if(successMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ successMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="successMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
 
+@if(errorMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ errorMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
     <a routerLink="/patient/rdvs/newRdv" class="btn btn-primary">
       Prendre un rendez-vous
     </a>
@@ -31,12 +53,20 @@
    {{a.statut |lowercase }} </span>
 
           <div class="d-flex gap-2 m-2">
-            <button class="btn btn-outline-danger btn-sm w-50">
+            @if (a.statut==="CONFIRME") {
+            <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
               Annuler
-            </button>
-
-            <button class="btn btn-outline-primary btn-sm w-50">
-              Voir
+            </button>}
+             @if (a.statut==="ANNULE") {
+            <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
+              Supprimer
+            </button>}
+             @if (a.statut==="EFFECTUE") {
+            <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
+             Voir consultation
+            </button>}
+             <button class="btn btn-success btn-sm w-50" (click)="annuler(a)">
+             Acceder a votre dossier medical
             </button>
           </div>
 

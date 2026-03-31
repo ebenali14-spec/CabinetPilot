@@ -1,7 +1,7 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.dtos;
 
 public class ChangeDispoCreneau {
-    private int idDTO; // Utilisation de Long pour la compatibilité JPA/Hibernate
+    private int idDTO;
 
     private boolean disponible;
 

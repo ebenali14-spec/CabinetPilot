@@ -37,6 +37,29 @@
         </div>
       </div>
     </div>
+ <!-- Toast succès -->
+  @if (successMsg) {
+    <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ successMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="successMsg=''"></button>
+      </div>
+    </div>
+  }
+
+  <!-- Toast erreur -->
+  @if (errorMsg) {
+    <div class="toast show align-items-center text-bg-danger border-0 mb-2 " role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">
+          {{ errorMsg }}
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  }
 
     <!-- Infos médicales -->
     <div class="card shadow-sm mb-4">
@@ -85,92 +108,109 @@
           <!-- Formulaire de modification -->
           <div class="mt-4 border-top pt-3">
             <form [formGroup]="editForm" (ngSubmit)="onUpdate()">
+<!-- Groupe sanguin -->
+<div class="mb-3">
+  <label class="form-label">Groupe sanguin</label>
+  <select class="form-select"
+    formControlName="groupeSanguin"
+    [class.is-invalid]="helper.isInvalid(editForm, 'groupeSanguin')">
+    <option value="">-- Choisir --</option>
+    <option>A+</option><option>A-</option>
+    <option>B+</option><option>B-</option>
+    <option>AB+</option><option>AB-</option>
+    <option>O+</option><option>O-</option>
+  </select>
+  <div class="invalid-feedback">{{ helper.getError(editForm, 'groupeSanguin') }}</div>
+</div>
 
-              <!-- Groupe sanguin -->
-              <div class="mb-3">
-                <label class="form-label">Groupe sanguin</label>
-                <select class="form-select" formControlName="groupeSanguin">
-                  <option value="">-- Choisir --</option>
-                  <option>A+</option><option>A-</option>
-                  <option>B+</option><option>B-</option>
-                  <option>AB+</option><option>AB-</option>
-                  <option>O+</option><option>O-</option>
-                </select>
-              </div>
+<!-- Allergies -->
+<div class="mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <label class="form-label mb-0">Allergies</label>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="addItem('allergies')">
+      + Ajouter
+    </button>
+  </div>
+  <div formArrayName="allergies">
+    @for(a of getFormArray('allergies').controls; track i; let i = $index) {
+      <div class="d-flex gap-2 mb-2">
+        <div class="flex-grow-1">
+          <input class="form-control"
+            [formControlName]="i"
+            placeholder="Allergie..."
+            [class.is-invalid]="a.invalid && a.touched"/>
+          <div class="invalid-feedback">Ce champ est obligatoire</div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('allergies', i)">✕</button>
+      </div>
+    }
+    @if(getFormArray('allergies').length === 0) {
+      <small class="text-muted">Aucune allergie — cliquez sur "+ Ajouter".</small>
+    }
+  </div>
+</div>
 
-              <!-- Allergies -->
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label class="form-label mb-0">Allergies</label>
-                  <button type="button" class="btn btn-outline-danger btn-sm" (click)="addItem('allergies')">
-                    + Ajouter
-                  </button>
-                </div>
-                <div formArrayName="allergies">
-                  @for(a of getFormArray('allergies').controls; track i; let i = $index) {
-                    <div class="d-flex gap-2 mb-2">
-                      <input class="form-control" [formControlName]="i" placeholder="Allergie..." />
-                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('allergies', i)">
-                        ✕
-                      </button>
-                    </div>
-                  }
-                  @if(getFormArray('allergies').length === 0) {
-                    <small class="text-muted">Aucune allergie — cliquez sur "+ Ajouter" pour en saisir une.</small>
-                  }
-                </div>
-              </div>
+<!-- Antécédents -->
+<div class="mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <label class="form-label mb-0">Antécédents médicaux</label>
+    <button type="button" class="btn btn-outline-warning btn-sm" (click)="addItem('antecedentsMedicaux')">
+      + Ajouter
+    </button>
+  </div>
+  <div formArrayName="antecedentsMedicaux">
+    @for(a of getFormArray('antecedentsMedicaux').controls; track i; let i = $index) {
+      <div class="d-flex gap-2 mb-2">
+        <div class="flex-grow-1">
+          <input class="form-control"
+            [formControlName]="i"
+            placeholder="Antécédent..."
+            [class.is-invalid]="a.invalid && a.touched"/>
+          <div class="invalid-feedback">Ce champ est obligatoire</div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('antecedentsMedicaux', i)">✕</button>
+      </div>
+    }
+    @if(getFormArray('antecedentsMedicaux').length === 0) {
+      <small class="text-muted">Aucun antécédent — cliquez sur "+ Ajouter".</small>
+    }
+  </div>
+</div>
 
-              <!-- Antécédents -->
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label class="form-label mb-0">Antécédents médicaux</label>
-                  <button type="button" class="btn btn-outline-warning btn-sm" (click)="addItem('antecedentsMedicaux')">
-                    + Ajouter
-                  </button>
-                </div>
-                <div formArrayName="antecedentsMedicaux">
-                  @for(a of getFormArray('antecedentsMedicaux').controls; track i; let i = $index) {
-                    <div class="d-flex gap-2 mb-2">
-                      <input class="form-control" [formControlName]="i" placeholder="Antécédent..." />
-                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('antecedentsMedicaux', i)">
-                        ✕
-                      </button>
-                    </div>
-                  }
-                  @if(getFormArray('antecedentsMedicaux').length === 0) {
-                    <small class="text-muted">Aucun antécédent — cliquez sur "+ Ajouter" pour en saisir un.</small>
-                  }
-                </div>
-              </div>
+<!-- Maladies chroniques -->
+<div class="mb-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <label class="form-label mb-0">Maladies chroniques</label>
+    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addItem('maladiesChroniques')">
+      + Ajouter
+    </button>
+  </div>
+  <div formArrayName="maladiesChroniques">
+    @for(m of getFormArray('maladiesChroniques').controls; track i; let i = $index) {
+      <div class="d-flex gap-2 mb-2">
+        <div class="flex-grow-1">
+          <input class="form-control"
+            [formControlName]="i"
+            placeholder="Maladie chronique..."
+            [class.is-invalid]="m.invalid && m.touched"/>
+          <div class="invalid-feedback">Ce champ est obligatoire</div>
+        </div>
+        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('maladiesChroniques', i)">✕</button>
+      </div>
+    }
+    @if(getFormArray('maladiesChroniques').length === 0) {
+      <small class="text-muted">Aucune maladie chronique — cliquez sur "+ Ajouter".</small>
+    }
+  </div>
+</div>
 
-              <!-- Maladies chroniques -->
-              <div class="mb-3">
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <label class="form-label mb-0">Maladies chroniques</label>
-                  <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addItem('maladiesChroniques')">
-                    + Ajouter
-                  </button>
-                </div>
-                <div formArrayName="maladiesChroniques">
-                  @for(m of getFormArray('maladiesChroniques').controls; track i; let i = $index) {
-                    <div class="d-flex gap-2 mb-2">
-                      <input class="form-control" [formControlName]="i" placeholder="Maladie chronique..." />
-                      <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('maladiesChroniques', i)">
-                        ✕
-                      </button>
-                    </div>
-                  }
-                  @if(getFormArray('maladiesChroniques').length === 0) {
-                    <small class="text-muted">Aucune maladie chronique — cliquez sur "+ Ajouter" pour en saisir une.</small>
-                  }
-                </div>
-              </div>
-
-              <!-- Bouton valider -->
-              <div class="text-center">
-                <button type="submit" class="btn btn-success">Valider modification</button>
-              </div>
+<!-- Bouton valider -->
+<div class="text-center">
+  <button type="submit" class="btn btn-success" [disabled]="editForm.invalid">
+    Valider modification
+  </button>
+</div>
+          
 
             </form>
           </div>
@@ -208,13 +248,13 @@
           <div class="col-md-4">
             <div class="card shadow-sm h-100">
               <div class="card-body">
-                <p class="mb-1"><strong>Date :</strong> {{ rdv.date }}</p>
+                <p class="mb-1"><strong>Date :</strong> {{ rdv.date | date }}</p>
                 <p class="mb-2">
                   <strong>Statut :</strong>
                   <span class="badge bg-secondary m-1">{{ rdv.statut }}</span>
                 </p>
                 <div class="mt-3">
-                  @if(getState() === 'doctor' && rdv.statut === 'CONFIRME') {
+                  @if(getState() === 'doc' && rdv.statut === 'CONFIRME') {
                     <button
                       class="btn btn-success btn-sm w-100"
                       [routerLink]="['/doc/medicalRec/consultations/new/patient', rdv.idPatient, 'rdv', rdv.id]">
@@ -261,28 +301,5 @@
     </div>
 
   }
-   <!-- Toast succès -->
-  @if (successMsg) {
-    <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body">
-          {{ successMsg }}
-        </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="successMsg=''"></button>
-      </div>
-    </div>
-  }
-
-  <!-- Toast erreur -->
-  @if (errorMsg) {
-    <div class="toast show align-items-center text-bg-danger border-0 mb-2 " role="alert" aria-live="assertive" aria-atomic="true">
-      <div class="d-flex">
-        <div class="toast-body">
-          {{ errorMsg }}
-        </div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="errorMsg=''"></button>
-      </div>
-    </div>
-  }
-
+  
 </div>

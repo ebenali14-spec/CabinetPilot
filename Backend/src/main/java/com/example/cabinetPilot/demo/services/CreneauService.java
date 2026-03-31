@@ -1,5 +1,8 @@
 package com.example.cabinetPilot.demo.services;
 
+import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
+import com.example.cabinetPilot.demo.dtos.CreneauDTO;
+import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.repositories.CreneauRepository;
 import com.example.cabinetPilot.demo.repositories.DoctorRepository;
@@ -44,10 +47,10 @@ public class CreneauService implements ICreneauService {
     }
 
     @Override
-    public void updateDisponibilite(ChangeDispoCreneau dto) {
-        Creneau creneau = creneauRepository.findById(dto.getIdDTO())
+    public void updateDisponibilite(boolean dispo,int id) {
+        Creneau creneau = creneauRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Créneau non trouvé"));
-        creneau.setDisponible(dto.isDisponible());
+        creneau.setDisponible(dispo);
         creneauRepository.save(creneau);
     }
 }

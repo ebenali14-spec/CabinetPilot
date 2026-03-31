@@ -1,5 +1,7 @@
 package com.example.cabinetPilot.demo.services;
 
+import com.example.cabinetPilot.demo.dtos.AppointmentCreateDTO;
+import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.enums.AppointmentStatus;
 import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
@@ -47,5 +49,21 @@ public class AppointmentService implements IAppointmentService {
     @Override
     public List<AppointmentDTO> getAllApointments() {
         return appointmentRepository.findAll().stream().map(AppointmentDTO::new).toList();
+    }
+
+    @Override
+    public Appointment cancelAppointment(int id) {
+        Appointment appointment=appointmentRepository.findById(id).orElseThrow(()->new RuntimeException("Votre rendezvous est non trouvé "));
+        appointment.setStatut(AppointmentStatus.ANNULE);
+        return appointmentRepository.save(appointment);
+    }
+
+    @Override
+    public boolean deleteAppointment(int id) {
+        Appointment appointment=appointmentRepository.findById(id).orElseThrow(()->new RuntimeException( "Rdv non trouvé"));
+        if(appointment.getStatut()!=AppointmentStatus.ANNULE)
+            throw new RuntimeException("impossible de supprimer un rdv non annulé");
+        appointmentRepository.deleteById(id);
+        return appointmentRepository.findById(id).isEmpty();
     }
 }

@@ -10,18 +10,18 @@ const URL="http://localhost:8090/staff"
 export class StaffService {
  private readonly http:HttpClient=inject(HttpClient)
  addStaff(staff : Staff,docID:number):Observable<ResponseDTO<Staff>>{
-  return this.http.post<ResponseDTO<Staff>>(URL+"/add/"+docID,staff)
+  return this.http.post<ResponseDTO<Staff>>(URL+"/"+docID,staff)
  } 
  getAllStaff():Observable<Staff[]>{
-  return this.http.get<Staff[]>(URL+"/all")
+  return this.http.get<Staff[]>(URL+"")
  }
  getStaffById(id : number):Observable<Staff>{
   return this.http.get<Staff>(URL+"/"+id);
  }
  updateStaff(staff:Staff):Observable<ResponseDTO<void>>{
-  return this.http.post<ResponseDTO<void>>(URL+"/update",staff)
+  return this.http.put<ResponseDTO<void>>(URL+"/update",staff)
  }
  deleteStaff(id : number):Observable<boolean>{
-  return this.http.delete<boolean>(URL+"/delete/"+id)
+  return this.http.delete<boolean>(URL+"/"+id)
  }
 }

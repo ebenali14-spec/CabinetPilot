@@ -29,7 +29,7 @@ export class SignIn implements OnInit {
     dateNaissance: ['',[Validators.required,dateNaissanceValidator]],
     sexe: ['homme',Validators.required],
     email: ['', [Validators.required, Validators.email]],
-    telephone: ['0',[Validators.pattern(/^[0-9]{8}$/),Validators.required]],
+    telephone: ['',[Validators.pattern(/^[0-9]{8}$/),Validators.required]],
     login: ['', [Validators.required]],
     password: ['', [Validators.required, Validators.minLength(6)]],
   });
@@ -61,4 +61,3 @@ ngOnInit(): void {
 
   }
 }
-g

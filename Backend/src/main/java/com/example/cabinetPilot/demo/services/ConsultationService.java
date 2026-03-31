@@ -24,7 +24,7 @@ public class ConsultationService implements IConsultationService {
     DossierMedicalRepository dossierRepository;
 
     @Override
-    public ConsultationDTO creerConsultation(CreateConsultationDTO dto) {
+    public Consultation creerConsultation(CreateConsultationDTO dto) {
 
         Appointment appointment = appointmentRepository.findById(dto.getAppointmentId())
                 .orElseThrow(() -> new RuntimeException("Rendez-vous non trouvé"));
@@ -68,7 +68,7 @@ public class ConsultationService implements IConsultationService {
             consultation.setDiagnostics(diagnostics);
         }
 
-        // 7. Ordonnances
+
         if (dto.getOrdonnances() != null) {
             List<Ordonnance> ordonnances = dto.getOrdonnances().stream().map(o -> {
                 Ordonnance ord = new Ordonnance();
@@ -98,8 +98,10 @@ public class ConsultationService implements IConsultationService {
         appointmentRepository.save(appointment);
 
 
-        Consultation saved = consultationRepository.save(consultation);
-        return new ConsultationDTO(saved);
+        return consultationRepository.save(consultation);
+
+
+
     }
 
 }

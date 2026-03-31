@@ -14,11 +14,27 @@ import { DatePipe, LowerCasePipe } from '@angular/common';
 export class RdvListPatient implements OnInit {
   appSer:AppointmentService=inject(AppointmentService)
   list!:AppointmentDTO[]
+   successMsg=""
+  errorMsg=""
   getIDUser(){
     return Number(localStorage.getItem("id"))
   }
   ngOnInit(): void {
     this.appSer.getAllAppointmentsByPatientId(this.getIDUser()).subscribe(d=>{this.list=d})
   }
+  
+  annuler(a:AppointmentDTO){
+   this.successMsg=""
+  this.errorMsg=""
+  this.appSer.cancelAppointment(a.id).subscribe({
+    next:(res)=>{
+      this.successMsg=res.message
+      this.ngOnInit()
+      setTimeout(()=>{this.successMsg=""},1500)
+    },error:(err)=>{
+      this.errorMsg=err.message
+    }
+  })
+}
 
 }

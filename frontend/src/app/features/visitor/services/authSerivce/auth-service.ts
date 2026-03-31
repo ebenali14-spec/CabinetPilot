@@ -13,13 +13,13 @@ export class AuthService {
   private readonly http:HttpClient=inject(HttpClient)
 
   register(p:Patient):Observable<ApiResponse>{
-    return this.http.post<ApiResponse>(URL+"/register",p)
+    return this.http.post<ApiResponse>(URL+"/patient/register",p)
   }
   loginPatient(l:LoginRequest):Observable<ApiResponse>{
-    return this.http.post<ApiResponse>(URL+"/login/patient",l)
+    return this.http.post<ApiResponse>(URL+"/patient/login",l)
   }
    loginDocStaff(l:LoginRequest):Observable<ApiResponse>{
-    return this.http.post<ApiResponse>(URL+"/login/docStaff",l)
+    return this.http.post<ApiResponse>(URL+"/docStaff/login",l)
   }
  
   

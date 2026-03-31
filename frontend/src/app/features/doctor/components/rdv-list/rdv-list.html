@@ -3,7 +3,29 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="mb-0"> Les rendezvous relatives à vos patients </h3>
+@if(successMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ successMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="successMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
 
+@if(errorMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ errorMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
   </div>
 
   <!-- Grid -->
@@ -29,11 +51,11 @@
 
           <div class="d-flex gap-2 m-2">
             @if (getState()==="doctor" && a.statut==='ANNULE') {
-            <button class="btn btn-danger btn-sm w-50">
+            <button class="btn btn-danger btn-sm w-50" (click)="delete(a)">
               Supprimer
             </button>}
 @if(a.statut==="CONFIRME"){
-<button class="btn btn-danger btn-sm w-50">
+<button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
               Annuler
             </button>}
             <button class="btn btn-primary btn-sm w-50" [routerLink]="[this.urlChemin(),a.idPatient]">

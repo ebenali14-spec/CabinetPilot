@@ -18,9 +18,10 @@ public class AuthController {
     private IAuthService authService;
 
     //Inscription patient
-    @PostMapping("/register")
+    @PostMapping("/patient/register")
     public ResponseEntity<?> register(@RequestBody Patient patient){
         try{
+            //pat issue du front sans role
             patient.setRole(UserRole.patient);
             Patient saved=authService.registerPatient(patient);
             return ResponseEntity.ok(new AuthResponse("Inscription réussie",UserRole.patient,saved.getIdUser()));
@@ -30,7 +31,7 @@ public class AuthController {
     }
 
     //Login Patient
-    @PostMapping("/login/patient")
+    @PostMapping("/patient/login")
     public ResponseEntity<?> loginPatient(@RequestBody LoginRequest request){
         try{
             User user=authService.loginPatient(request.getLogin(),request.getPassword());
@@ -41,7 +42,7 @@ public class AuthController {
     }
 
     //login Doc & staff
-    @PostMapping("/login/docStaff")
+    @PostMapping("/docStaff/login")
     public ResponseEntity<?> loginDocStaff(@RequestBody LoginRequest request){
         try{
             User user=authService.loginDocStaff(request.getLogin(), request.getPassword());

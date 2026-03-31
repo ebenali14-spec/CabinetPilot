@@ -19,7 +19,7 @@ public class StaffController {
     IStaffService staffService;
 
     //ajout staff
-    @PostMapping("/add/{docId}")
+    @PostMapping("/{docId}")
     public ResponseEntity<ResponseDTO> addStaff(@RequestBody Staff staff, @PathVariable int docId){
         try {
             Staff saved = staffService.createStaff(staff, docId);
@@ -30,7 +30,7 @@ public class StaffController {
     }
 
     // get tout le staff
-    @GetMapping("/all")
+    @GetMapping("")
     public ResponseEntity<List<StaffDTO>> getAllStaffs(){
         List<Staff> staffs=staffService.getAllStaff();
         List<StaffDTO> dtoList=staffs.stream().map(StaffDTO::new).collect(Collectors.toList());
@@ -47,7 +47,7 @@ public class StaffController {
     }
 
     //update staff
-    @PostMapping("/update")
+    @PutMapping("/update")
     public ResponseEntity<ResponseDTO<Void>> updateStaff(@RequestBody Staff staff){
         if(staffService.updateStaff(staff))
             return ResponseEntity.ok(new ResponseDTO<>(null,"Staff modifié avec succes",true ));
@@ -56,7 +56,7 @@ public class StaffController {
 
     //delete Staff
 
-    @DeleteMapping("/delete/{id}")
+    @DeleteMapping("/{id}")
     public boolean deleteStaff(@PathVariable("id") int id){
         return staffService.deleteStaff(id);
     }

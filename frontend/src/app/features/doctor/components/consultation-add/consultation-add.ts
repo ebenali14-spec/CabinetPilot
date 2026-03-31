@@ -106,14 +106,14 @@ onSubmit() {
   };
 
   this.consultationService.createConsultation(payload).subscribe({
-    next: () => {
-      this.successMsg = 'Consultation enregistrée avec succès';
+    next: (res) => {
+      this.successMsg = res.message
       setTimeout(() => {
         this.router.navigate(['/doc/medicalRec/'+this.idPatient]);
       }, 1500);
     },
     error: (err) => {
-      this.errorMsg = err.error;
+      this.errorMsg = err.message;
     }
   });
 }

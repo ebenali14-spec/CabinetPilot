@@ -1,14 +1,14 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.dtos;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class CreneauGenerateDTO {
     private int doctorId;
-    private LocalDate jour;        // ex: 2025-04-15
-    private LocalTime heureDebut;  // ex: 09:00
-    private LocalTime heureFin;    // ex: 13:00
-    private int duree;             // ex: 30 min
+    private LocalDate jour;
+    private LocalTime heureDebut;
+    private LocalTime heureFin;
+    private int duree;
     private int pause;
 
     public CreneauGenerateDTO(int doctorId, int duree, LocalTime heureDebut, LocalTime heureFin, LocalDate jour, int pause) {

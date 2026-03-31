@@ -1,5 +1,8 @@
 package com.example.cabinetPilot.demo.services;
 
+import com.example.cabinetPilot.demo.dtos.DossierMedicalDTO;
+import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
+import com.example.cabinetPilot.demo.dtos.CreateDossierDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
 import com.example.cabinetPilot.demo.repositories.DossierMedicalRepository;
@@ -69,7 +72,7 @@ public class DossierService implements IDossierService {
     }
 
     @Override
-    public DossierMedical updateInfos(ModifyDossierDTO m, int idDossier) {
+    public DossierMedical updateInfos(CreateDossierDTO m, int idDossier) {
         DossierMedical dossier = dossierRepository.findById(idDossier)
                 .orElseThrow(() -> new RuntimeException("Dossier non trouvé"));
 
@@ -80,5 +83,6 @@ public class DossierService implements IDossierService {
 
         return dossierRepository.save(dossier);
     }
+
 
 }

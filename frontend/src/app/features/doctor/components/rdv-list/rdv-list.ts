@@ -15,6 +15,8 @@ import { stat } from 'fs';
 export class RdvList implements OnInit {
   appSer:AppointmentService=inject(AppointmentService)
   list!:AppointmentDTO[]
+  successMsg=""
+  errorMsg=""
   getState(){
     return localStorage.getItem("state")
   }
@@ -29,5 +31,33 @@ export class RdvList implements OnInit {
     })
    
   }
+annuler(a:AppointmentDTO){
+   this.successMsg=""
+  this.errorMsg=""
+  this.appSer.cancelAppointment(a.id).subscribe({
+    next:(res)=>{
+      this.successMsg=res.message
+      this.ngOnInit()
+      setTimeout(()=>{this.successMsg=""},1500)
+    },error:(err)=>{
+      this.errorMsg=err.message
+    }
+  })
+}
+delete(a:AppointmentDTO){
+   this.successMsg=""
+  this.errorMsg=""
+  this.appSer.deleteAppoint(a.id).subscribe({
+    next:(res)=>{
+      this.successMsg=res.message
+      this.ngOnInit()
+      setTimeout(()=>{this.successMsg=""},1500)
+    },error:(err)=>{
+      this.errorMsg=err.message
+    }
+  })
 
 }
+}
+
+

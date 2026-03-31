@@ -1,6 +1,9 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.dtos;
 
-import javax.swing.*;
+import com.example.cabinetPilot.demo.entities.ConsultationDTO;
+import com.example.cabinetPilot.demo.entities.DossierMedical;
+import com.example.cabinetPilot.demo.entities.Patient;
+
 import java.time.LocalDate;
 import java.util.List;
 

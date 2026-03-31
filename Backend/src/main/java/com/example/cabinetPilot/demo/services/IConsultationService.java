@@ -5,5 +5,5 @@ import com.example.cabinetPilot.demo.entities.ConsultationDTO;
 import com.example.cabinetPilot.demo.entities.CreateConsultationDTO;
 
 public interface IConsultationService {
-    public ConsultationDTO creerConsultation(CreateConsultationDTO dto);
+    public Consultation creerConsultation(CreateConsultationDTO dto);
 }

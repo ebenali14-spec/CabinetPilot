@@ -33,12 +33,9 @@ groupByJour() {
   }, {} as { [key: string]: CreneauDTO[] });
 }
 toggleDisponibilite(creneau: CreneauDTO) {
-  const payload: ChangeDisponibility = {
-    idDTO: creneau.idDTO,
-    disponible: !creneau.disponible 
-  };
+  ;
 
-this.cnreauService.updateDisponibilite(payload).subscribe({
+this.cnreauService.updateDisponibilite(!creneau.disponible,creneau.idDTO).subscribe({
     next: (res) => {
       this.sucessMsg =res.message  
       this.errorMsg = '';          

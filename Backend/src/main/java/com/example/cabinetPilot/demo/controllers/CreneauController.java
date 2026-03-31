@@ -1,11 +1,10 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.entities.ChangeDispoCreneau;
-import com.example.cabinetPilot.demo.entities.Creneau;
-import com.example.cabinetPilot.demo.entities.CreneauDTO;
-import com.example.cabinetPilot.demo.entities.CreneauGenerateDTO;
+import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
+import com.example.cabinetPilot.demo.dtos.CreneauDTO;
+import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
+import com.example.cabinetPilot.demo.entities.ResDTO;
 import com.example.cabinetPilot.demo.services.ICreneauService;
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -36,13 +35,13 @@ public class CreneauController {
         return creneauService.getAllCreneaux();
     }
     // modif disponible de creneau
-    @PostMapping("/changeDisponibility")
-    public ResponseEntity<?> updateDisponibilite(@RequestBody ChangeDispoCreneau dto) {
+    @PutMapping("/{id}")
+    public ResponseEntity<ResDTO> updateDisponibilite(@RequestBody boolean disponibilite,@PathVariable("id") int id) {
         try {
-            creneauService.updateDisponibilite(dto);
-            return ResponseEntity.ok(Map.of("message", "Mise à jour réussie"));
+            creneauService.updateDisponibilite(disponibilite,id);
+            return ResponseEntity.ok(new ResDTO("Modification effectuée avec succès "));
         } catch (RuntimeException e) {
-            return ResponseEntity.badRequest().body(e.getMessage());
+            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
         }
     }
 

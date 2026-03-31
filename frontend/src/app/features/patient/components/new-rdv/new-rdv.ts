@@ -6,7 +6,7 @@ import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardS
 import { AppointmentGenerateDTO } from '../../../../models/appointment-generate-dto';
 import { AppointmentService } from '../../services/AppointmentService/appointment-service';
 import { ResDTO } from '../../../../models/response-dto';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-new-rdv',
@@ -17,6 +17,7 @@ import { RouterLink } from '@angular/router';
 export class NewRdv implements OnInit{
   sucessMsg=""
   errorMsg=""
+  router=inject(Router)
   listCreneauxDispo!:CreneauDTO[]
   appointmentService:AppointmentService=inject(AppointmentService)
   dashSer:DashboardServiceAllUsers=inject(DashboardServiceAllUsers)
@@ -42,7 +43,11 @@ export class NewRdv implements OnInit{
     this.appointmentService.addAppointment(appoint).subscribe({
       next:(res:ResDTO)=>{
         this.sucessMsg=res.message
-      this.ngOnInit()},
+        setTimeout(() => {this.router.navigate(["/patient/rdvs"])
+          
+        }, 1500);
+      this.ngOnInit()
+    },
         
         error:(err:ResDTO)=>{
           this.errorMsg=err.message

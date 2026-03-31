@@ -6,16 +6,19 @@ import { AppointmentService } from '../../../patient/services/AppointmentService
 import { AppointmentDTO } from '../../../../models/appointment-generate-dto';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ResDTO } from '../../../../models/response-dto';
+import { DatePipe } from '@angular/common';
+import { FormHelper } from '../../../../helpers/form-helper';
 
 @Component({
   selector: 'app-medical-record-doc',
-  imports: [RouterLink, ReactiveFormsModule],
+  imports: [RouterLink, ReactiveFormsModule,DatePipe],
   templateUrl: './medical-record-doc.html',
   styleUrl: './medical-record-doc.css',
 })
 export class MedicalRecordDoc implements OnInit {
   activatedR: ActivatedRoute = inject(ActivatedRoute);
   idPatient = 0;
+  helper=FormHelper
   private router = inject(Router);
   medicalRecService: MedicalRecService = inject(MedicalRecService);
   appSer: AppointmentService = inject(AppointmentService);
@@ -35,18 +38,18 @@ successMsg=""
         console.log(res);
         this.appSer.getAllAppointmentsByPatientId(this.idPatient).subscribe((d) => {
           this.appointments = d;
-          this.editForm = this.fb.group({
-            groupeSanguin: [this.dossier.groupeSanguin, Validators.required],
-            allergies: this.fb.array(
-              this.dossier.allergies.map((a) => this.fb.control(a))
-            ),
-            antecedentsMedicaux: this.fb.array(
-              this.dossier.antecedentsMedicaux.map((a) => this.fb.control(a))
-            ),
-            maladiesChroniques: this.fb.array(
-              this.dossier.maladiesChroniques.map((a) => this.fb.control(a))
-            ),
-          });
+      this.editForm = this.fb.group({
+  groupeSanguin: [this.dossier.groupeSanguin, Validators.required],
+  allergies: this.fb.array(
+    this.dossier.allergies.map((a) => this.fb.control(a, Validators.required))
+  ),
+  antecedentsMedicaux: this.fb.array(
+    this.dossier.antecedentsMedicaux.map((a) => this.fb.control(a, Validators.required))
+  ),
+  maladiesChroniques: this.fb.array(
+    this.dossier.maladiesChroniques.map((a) => this.fb.control(a, Validators.required))
+  ),
+});
         });
       },
       error: (err: any) => {
@@ -61,7 +64,7 @@ successMsg=""
   }
 
   addItem(name: string): void {
-    this.getFormArray(name).push(this.fb.control(''));
+    this.getFormArray(name).push(this.fb.control('',Validators.required));
   }
 
   removeItem(name: string, index: number): void {
@@ -94,6 +97,7 @@ successMsg=""
     next:(res:ResDTO)=>{
       this.successMsg=res.message
       this.ngOnInit()
+      setTimeout(()=>{this.successMsg=""},1500)
       this.modif=false
     },error:(err:ResDTO)=>{
       this.errorMsg=err.message

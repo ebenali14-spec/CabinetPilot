@@ -23,7 +23,10 @@ export class CreadteMedicalRecord {
     errorMsg=""
     router=inject(Router)
 getState(){
-  return localStorage.getItem("state")==="doctor"?"doc":localStorage.getItem("state")
+  let st=localStorage.getItem("state");
+  if(st==='doctor')
+    return 'doc'
+  return st
 }
   ngOnInit() {
   
@@ -79,12 +82,14 @@ getState(){
   onSubmit() {
       this.successmsg=""
     this.errorMsg=""
+         
+
     let payload:CreateDossierDTO=this.form.value
     console.log(payload)
     this.medicalRecService.createMedicalRec(this.idPatient,payload).subscribe({
       next:(res:ResDTO)=>{
         this.successmsg=res.message
-        setTimeout(()=>{this.router.navigate([`/${this.getState}/medicalRec/${this.idPatient}`])},2000)
+        setTimeout(()=>{this.router.navigate([`/${this.getState()}/medicalRec/${this.idPatient}`])},2000)
 
       },error:(err:ResDTO)=>{
         this.errorMsg=err.message

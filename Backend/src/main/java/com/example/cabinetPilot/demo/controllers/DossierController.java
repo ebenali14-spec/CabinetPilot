@@ -1,8 +1,7 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.entities.CreateDossierDTO;
+import com.example.cabinetPilot.demo.dtos.CreateDossierDTO;
 import com.example.cabinetPilot.demo.entities.DossierMedical;
-import com.example.cabinetPilot.demo.entities.ModifyDossierDTO;
 import com.example.cabinetPilot.demo.entities.ResDTO;
 import com.example.cabinetPilot.demo.services.IDossierService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class DossierController {
         @Autowired
         IDossierService dossierService;
-
+//get medical rec du patientt
         @GetMapping("/patient/{patientId}")
         public ResponseEntity<?> getDossier(@PathVariable int patientId) {
             try {
@@ -24,9 +23,9 @@ public class DossierController {
                 return ResponseEntity.status(404).body(e.getMessage());
             }
         }
-
-        @PostMapping("/creer/{patientId}")
-        public ResponseEntity<?> creerDossier(
+//creation medical recc
+        @PostMapping("/{patientId}")
+        public ResponseEntity<ResDTO> creerDossier(
                 @PathVariable int patientId,
                 @RequestBody CreateDossierDTO dto) {
             try {
@@ -36,8 +35,9 @@ public class DossierController {
                 return ResponseEntity.status(400).body(new ResDTO(e.getMessage()));
             }
         }
-        @PostMapping("/update/{id}")
-    public ResponseEntity<ResDTO> updateDossier(@RequestBody  ModifyDossierDTO dto,@PathVariable("id") int id){
+        // update medical rec
+        @PutMapping("/{id}")
+    public ResponseEntity<ResDTO> updateDossier(@RequestBody  CreateDossierDTO dto,@PathVariable("id") int id){
             try{
                 DossierMedical d=dossierService.updateInfos(dto,id);
                 return ResponseEntity.ok(new ResDTO("Modifié avec success"));

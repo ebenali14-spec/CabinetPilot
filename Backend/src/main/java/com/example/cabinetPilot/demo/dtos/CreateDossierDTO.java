@@ -1,21 +1,12 @@
-package com.example.cabinetPilot.demo.entities;
-
-import jakarta.persistence.ElementCollection;
+package com.example.cabinetPilot.demo.dtos;
 
 import java.util.List;
 
-public class ModifyDossierDTO {
+public class CreateDossierDTO {
     private String groupeSanguin;
     private List<String> allergies;
     private List<String> antecedentsMedicaux;
     private List<String> maladiesChroniques;
-
-    public ModifyDossierDTO(List<String> allergies, List<String> antecedentsMedicaux, String groupeSanguin, List<String> maladiesChroniques) {
-        this.allergies = allergies;
-        this.antecedentsMedicaux = antecedentsMedicaux;
-        this.groupeSanguin = groupeSanguin;
-        this.maladiesChroniques = maladiesChroniques;
-    }
 
     public List<String> getAllergies() {
         return allergies;
@@ -47,5 +38,15 @@ public class ModifyDossierDTO {
 
     public void setMaladiesChroniques(List<String> maladiesChroniques) {
         this.maladiesChroniques = maladiesChroniques;
+    }
+
+    public CreateDossierDTO(List<String> allergies, List<String> antecedentsMedicaux, String groupeSanguin, List<String> maladiesChroniques) {
+        this.allergies = allergies;
+        this.antecedentsMedicaux = antecedentsMedicaux;
+        this.groupeSanguin = groupeSanguin;
+        this.maladiesChroniques = maladiesChroniques;
+    }
+
+    public CreateDossierDTO() {
     }
 }
