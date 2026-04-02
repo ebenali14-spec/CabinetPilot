@@ -6,12 +6,12 @@ import { AppointmentService } from '../../../patient/services/AppointmentService
 import { AppointmentDTO } from '../../../../models/appointment-generate-dto';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ResDTO } from '../../../../models/response-dto';
-import { DatePipe } from '@angular/common';
+import { DatePipe, LowerCasePipe } from '@angular/common';
 import { FormHelper } from '../../../../helpers/form-helper';
 
 @Component({
   selector: 'app-medical-record-doc',
-  imports: [RouterLink, ReactiveFormsModule,DatePipe],
+  imports: [RouterLink, ReactiveFormsModule,DatePipe,LowerCasePipe],
   templateUrl: './medical-record-doc.html',
   styleUrl: './medical-record-doc.css',
 })

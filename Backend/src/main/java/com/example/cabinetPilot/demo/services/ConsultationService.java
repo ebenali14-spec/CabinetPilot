@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.services;
 
+import com.example.cabinetPilot.demo.dtos.ConsultationDetailsDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.enums.AppointmentStatus;
 import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
@@ -101,7 +102,24 @@ public class ConsultationService implements IConsultationService {
         return consultationRepository.save(consultation);
 
 
-
     }
 
+    @Override
+    public ConsultationDetailsDTO getConsultationById(int id) {
+        Consultation c=consultationRepository.findById(id).orElseThrow(()->new RuntimeException("Consultation non trouvée"));
+        return new ConsultationDetailsDTO(c);
+    }
+
+    @Override
+    public Consultation updateConsultation(ConsultationDetailsDTO c) {
+        Consultation consultation=consultationRepository.findById(c.getIdConsultation()).orElseThrow(()->
+                new RuntimeException("Consultation introuvable"));
+        consultation.setDate(c.getDate());
+        consultation.setDiagnostics(c.getDiagnostics());
+        consultation.setMotif(c.getMotif());
+        consultation.setNotes(c.getNotes());
+        consultation.setOrdonnances(c.getOrdonnances());
+        consultation.setTraitements(c.getTraitements());
+        return consultationRepository.save(consultation);
+    }
 }

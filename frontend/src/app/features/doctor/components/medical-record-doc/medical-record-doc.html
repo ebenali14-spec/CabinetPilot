@@ -3,7 +3,7 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="mb-0">Dossier Patient</h3>
-    <button class="btn btn-outline-secondary" onclick="history.back()">Retour</button>
+    <button class="btn btn-secondary" onclick="history.back()">Retour</button>
   </div>
 
   <!-- Pas de dossier médical -->
@@ -127,7 +127,7 @@
 <div class="mb-3">
   <div class="d-flex justify-content-between align-items-center mb-2">
     <label class="form-label mb-0">Allergies</label>
-    <button type="button" class="btn btn-outline-danger btn-sm" (click)="addItem('allergies')">
+    <button type="button" class="btn btn-danger btn-sm" (click)="addItem('allergies')">
       + Ajouter
     </button>
   </div>
@@ -141,7 +141,7 @@
             [class.is-invalid]="a.invalid && a.touched"/>
           <div class="invalid-feedback">Ce champ est obligatoire</div>
         </div>
-        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('allergies', i)">✕</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="removeItem('allergies', i)">✕</button>
       </div>
     }
     @if(getFormArray('allergies').length === 0) {
@@ -154,7 +154,7 @@
 <div class="mb-3">
   <div class="d-flex justify-content-between align-items-center mb-2">
     <label class="form-label mb-0">Antécédents médicaux</label>
-    <button type="button" class="btn btn-outline-warning btn-sm" (click)="addItem('antecedentsMedicaux')">
+    <button type="button" class="btn btn-warning btn-sm" (click)="addItem('antecedentsMedicaux')">
       + Ajouter
     </button>
   </div>
@@ -168,7 +168,7 @@
             [class.is-invalid]="a.invalid && a.touched"/>
           <div class="invalid-feedback">Ce champ est obligatoire</div>
         </div>
-        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('antecedentsMedicaux', i)">✕</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="removeItem('antecedentsMedicaux', i)">✕</button>
       </div>
     }
     @if(getFormArray('antecedentsMedicaux').length === 0) {
@@ -181,7 +181,7 @@
 <div class="mb-3">
   <div class="d-flex justify-content-between align-items-center mb-2">
     <label class="form-label mb-0">Maladies chroniques</label>
-    <button type="button" class="btn btn-outline-secondary btn-sm" (click)="addItem('maladiesChroniques')">
+    <button type="button" class="btn btn-secondary btn-sm" (click)="addItem('maladiesChroniques')">
       + Ajouter
     </button>
   </div>
@@ -195,7 +195,7 @@
             [class.is-invalid]="m.invalid && m.touched"/>
           <div class="invalid-feedback">Ce champ est obligatoire</div>
         </div>
-        <button type="button" class="btn btn-outline-secondary btn-sm" (click)="removeItem('maladiesChroniques', i)">✕</button>
+        <button type="button" class="btn btn-secondary btn-sm" (click)="removeItem('maladiesChroniques', i)">✕</button>
       </div>
     }
     @if(getFormArray('maladiesChroniques').length === 0) {
@@ -251,7 +251,13 @@
                 <p class="mb-1"><strong>Date :</strong> {{ rdv.date | date }}</p>
                 <p class="mb-2">
                   <strong>Statut :</strong>
-                  <span class="badge bg-secondary m-1">{{ rdv.statut }}</span>
+                 <span 
+  class="badge rounded-pill"
+  [class.bg-warning]="rdv.statut === 'CONFIRME'"
+  [class.bg-success]="rdv.statut === 'EFFECTUE'"
+  [class.bg-danger]="rdv.statut === 'ANNULE'">
+  {{ rdv.statut | lowercase }}
+</span>
                 </p>
                 <div class="mt-3">
                   @if(getState() === 'doc' && rdv.statut === 'CONFIRME') {
@@ -291,7 +297,7 @@
                 <p class="mb-1"><strong>Date :</strong> {{ c.date }}</p>
                 <p class="mb-1"><strong>Motif :</strong> {{ c.motif }}  </p>
                 <div class="mt-3">
-                  <button class="btn btn-outline-primary btn-sm w-100" [routerLink]="[`/${getState()}/medicalRec/consultations`,c.id]" >Voir détails</button>
+                  <button class="btn btn-primary btn-sm w-100" [routerLink]="[`/${getState()}/medicalRec/consultations`,c.id]" >Voir détails</button>
                 </div>
               </div>
             </div>

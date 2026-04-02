@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -11,6 +12,7 @@ public class Note {
     private int id;
     private String contenu;
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "consultation_id")
     private Consultation consultation;
 

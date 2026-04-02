@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.services;
 
+import com.example.cabinetPilot.demo.dtos.ConsultationDTO;
 import com.example.cabinetPilot.demo.dtos.DossierMedicalDTO;
 import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
 import com.example.cabinetPilot.demo.dtos.CreateDossierDTO;

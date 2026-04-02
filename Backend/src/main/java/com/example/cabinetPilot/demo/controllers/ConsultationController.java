@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.controllers;
 
+import com.example.cabinetPilot.demo.dtos.ConsultationDetailsDTO;
 import com.example.cabinetPilot.demo.entities.Consultation;
 import com.example.cabinetPilot.demo.entities.CreateConsultationDTO;
 import com.example.cabinetPilot.demo.entities.ResDTO;
@@ -21,6 +22,27 @@ public class ConsultationController {
         try {
             Consultation c=consultationService.creerConsultation(dto);
             return ResponseEntity.ok(new ResDTO("Consultation créée avec succès "));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
+        }
+    }
+
+    //get consult by Id
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getConsultById(@PathVariable("id") int id){
+        try{
+            ConsultationDetailsDTO c=consultationService.getConsultationById(id);
+            return ResponseEntity.ok(c);
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
+        }
+    }
+    // update consult
+    @PutMapping()
+    public ResponseEntity<ResDTO> updateConsult(@RequestBody ConsultationDetailsDTO c){
+        try{
+            Consultation consultation=consultationService.updateConsultation(c);
+            return ResponseEntity.ok(new ResDTO("Consultation mise a jour avec success"));
         } catch (RuntimeException e) {
             return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
         }

@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 @Entity
@@ -11,6 +12,7 @@ public class Diagnostic {
     private String description;
     private String code;
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "consultation_id")
     private Consultation consultation;
 

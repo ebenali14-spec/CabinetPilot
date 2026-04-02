@@ -1,1 +1,336 @@
-<p>details-consultation works!</p>
+<div class="container py-4">
+
+  <!-- Erreur -->
+  @if (errorMsg) {
+    <div class="alert alert-danger">
+      {{ errorMsg }}
+    </div>
+  }
+
+  <!-- Header -->
+  @if (consultation) {
+    @if(getState()!='doctor'){
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h3 class="mb-0">Détails de la consultation</h3>
+    </div>
+
+    <!-- Infos générales -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <p class="mb-1">
+          <strong>ID :</strong> {{ consultation.idConsultation }}
+        </p>
+
+        <p class="mb-1">
+          <strong>Date :</strong> {{ consultation.date }}
+        </p>
+
+        <p class="mb-0">
+          <strong>Motif :</strong> {{ consultation.motif }}
+        </p>
+
+      </div>
+    </div>
+
+    <!-- Diagnostics -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">Diagnostics</h5>
+
+        @if (consultation.diagnostics.length === 0) {
+          <p class="text-muted mb-0">Aucun diagnostic</p>
+        } @else {
+
+          @for (d of consultation.diagnostics; track d.id) {
+            <div class="border rounded p-2 mb-2">
+              <strong>{{ d.code }}</strong> - {{ d.description }}
+            </div>
+          }
+
+        }
+
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">Notes</h5>
+
+        @if (consultation.notes.length === 0) {
+          <p class="text-muted mb-0">Aucune note</p>
+        } @else {
+
+          @for (n of consultation.notes; track n.id) {
+            <div class="border rounded p-2 mb-2">
+              {{ n.contenu }}
+            </div>
+          }
+
+        }
+
+      </div>
+    </div>
+
+    <!-- Ordonnances -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">Ordonnances</h5>
+
+        @if (consultation.ordonnances.length === 0) {
+          <p class="text-muted mb-0">Aucune ordonnance</p>
+        } @else {
+
+          @for (o of consultation.ordonnances; track o.id) {
+            <div class="border rounded p-2 mb-3">
+
+              <strong>Médicaments :</strong>
+
+              <ul class="mb-0">
+                @for (m of o.medicaments; track $index) {
+                  <li>{{ m }}</li>
+                }
+              </ul>
+
+            </div>
+          }
+
+        }
+
+      </div>
+    </div>
+
+    <!-- Traitements -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+
+        <h5 class="mb-3">Traitements</h5>
+
+        @if (consultation.traitements.length === 0) {
+          <p class="text-muted mb-0">Aucun traitement</p>
+        } @else {
+
+          @for (t of consultation.traitements; track t.id) {
+            <div class="border rounded p-3 mb-3">
+
+              <p class="mb-1">
+                <strong>Description :</strong> {{ t.description }}
+              </p>
+
+              <p class="mb-1">
+                <strong>Début :</strong> {{ t.dateDebut }}
+              </p>
+
+              <p class="mb-1">
+                <strong>Fin :</strong> {{ t.dateFin }}
+              </p>
+
+              <p class="mb-0">
+                <strong>Statut :</strong>
+                <span class="badge"
+                  [class.bg-warning]="t.statut === 'EN_COURS'"
+                  [class.bg-success]="t.statut === 'TERMINE'"
+                  [class.bg-danger]="t.statut === 'ANNULE'">
+                  {{ t.statut }}
+                </span>
+              </p>
+
+            </div>
+          }
+
+        }
+
+      </div>
+    </div>
+
+  }@else {
+ <form [formGroup]="form" (ngSubmit)="save()">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="mb-0">Détails de la consultation</h3>
+          <div class="d-flex gap-2">
+            @if (!editMode) {
+              <button type="button" class="btn btn-primary" (click)="enableEdit()">
+                 Modifier
+              </button>
+            } @else {
+              <button class="btn btn-success" >
+                Enregistrer
+              </button>
+              <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+                Annuler
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- Infos générales -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <p class="mb-1"><strong>ID :</strong> {{ consultation.idConsultation }}</p>
+            <p class="mb-1"><strong>Date :</strong> {{ consultation.date }}</p>
+            <div class="mb-0">
+              <label class="form-label fw-bold mb-1">Motif</label>
+              <input formControlName="motif" type="text" class="form-control" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostics -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Diagnostics</h5>
+              @if (editMode) {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="addDiagnostic()">
+                  + Ajouter
+                </button>
+              }
+            </div>
+
+            <div formArrayName="diagnostics">
+              @for (d of diagnostics.controls; track $index) {
+                <div [formGroupName]="$index" class="border rounded p-3 mb-2 position-relative">
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Code</label>
+                      <input formControlName="code" type="text" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-md-8">
+                      <label class="form-label small fw-bold">Description</label>
+                      <input formControlName="description" type="text" class="form-control form-control-sm" />
+                    </div>
+                  </div>
+                  @if (editMode) {
+                    <button type="button"
+                      class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-1"
+                      (click)="removeDiagnostic($index)">
+                      ✕
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Notes -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Notes</h5>
+              @if (editMode) {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="addNote()">
+                  + Ajouter
+                </button>
+              }
+            </div>
+
+            <div formArrayName="notes">
+              @for (n of notes.controls; track $index) {
+                <div [formGroupName]="$index" class="border rounded p-2 mb-2 position-relative">
+                  <textarea formControlName="contenu" class="form-control form-control-sm" rows="2"></textarea>
+                  @if (editMode) {
+                    <button type="button"
+                      class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-1"
+                      (click)="removeNote($index)">
+                      ✕
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Ordonnances -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Ordonnances</h5>
+              @if (editMode) {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="addOrdonnance()">
+                  + Ajouter
+                </button>
+              }
+            </div>
+
+            <div formArrayName="ordonnances">
+              @for (o of ordonnances.controls; track $index) {
+                <div [formGroupName]="$index" class="border rounded p-3 mb-2 position-relative">
+                  <label class="form-label small fw-bold">
+                    Médicaments <span class="text-muted fw-normal">(séparés par des virgules)</span>
+                  </label>
+                  <input formControlName="medicaments" type="text" class="form-control form-control-sm" />
+                  @if (editMode) {
+                    <button type="button"
+                      class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-1"
+                      (click)="removeOrdonnance($index)">
+                      ✕
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Traitements -->
+        <div class="card shadow-sm mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="mb-0">Traitements</h5>
+              @if (editMode) {
+                <button type="button" class="btn btn-sm btn-outline-primary" (click)="addTraitement()">
+                  + Ajouter
+                </button>
+              }
+            </div>
+
+            <div formArrayName="traitements">
+              @for (t of traitements.controls; track $index) {
+                <div [formGroupName]="$index" class="border rounded p-3 mb-3 position-relative">
+                  <div class="row g-2">
+                    <div class="col-12">
+                      <label class="form-label small fw-bold">Description</label>
+                      <input formControlName="description" type="text" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Date début</label>
+                      <input formControlName="dateDebut" type="date" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Date fin</label>
+                      <input formControlName="dateFin" type="date" class="form-control form-control-sm" />
+                    </div>
+                    <div class="col-md-4">
+                      <label class="form-label small fw-bold">Statut</label>
+                      <select formControlName="statut" class="form-select form-select-sm">
+                        <option value="EN_COURS">EN_COURS</option>
+                        <option value="TERMINE">TERMINÉ</option>
+                        <option value="ANNULE">ANNULÉ</option>
+                      </select>
+                    </div>
+                  </div>
+                  @if (editMode) {
+                    <button type="button"
+                      class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-1"
+                      (click)="removeTraitement($index)">
+                      ✕
+                    </button>
+                  }
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+
+      </form>
+}
+}
+</div>

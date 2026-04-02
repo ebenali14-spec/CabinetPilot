@@ -16,7 +16,6 @@ import { NewRdv } from './features/patient/components/new-rdv/new-rdv';
 import { Home } from './features/visitor/components/home/home';
 import { Login } from './features/visitor/components/login/login';
 import { ConsultationAdd } from './features/doctor/components/consultation-add/consultation-add';
-import { ConsultationDetailsPatient } from './features/patient/components/consultation-details-patient/consultation-details-patient';
 import { Error404 } from './features/sharedAll/components/error404/error404';
 import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
 import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
@@ -75,7 +74,7 @@ export const routes: Routes = [
         {path:"patient",component:PatientLayout,canActivate:[authGuard],children:[
         {path:"dash",title:"Dashboard",component:DashboardPatient},
         {path:"medicalRec",title:"Dossier médical",component:MedicalRecordPatient},
-        { path: "medicalRec/consultations/:cid", component: ConsultationDetailsPatient },
+        { path: "medicalRec/consultations/:cid", component: DetailsCOnsultation },
         {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient},
             {path:"rdvs/newRdv",title:"Nouveau rdv",component:NewRdv},
         {path:"profil",title:"Parametres profil",component:GestionProfil},

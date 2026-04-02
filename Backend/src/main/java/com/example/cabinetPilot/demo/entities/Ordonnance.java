@@ -1,5 +1,6 @@
 package com.example.cabinetPilot.demo.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -16,6 +17,7 @@ public class Ordonnance {
     private List<String> medicaments;
 
     @ManyToOne
+    @JsonIgnore
     @JoinColumn(name = "consultation_id")
     private Consultation consultation;
 

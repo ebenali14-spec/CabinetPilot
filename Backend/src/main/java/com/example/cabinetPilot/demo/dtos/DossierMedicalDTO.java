@@ -1,6 +1,5 @@
 package com.example.cabinetPilot.demo.dtos;
 
-import com.example.cabinetPilot.demo.entities.ConsultationDTO;
 import com.example.cabinetPilot.demo.entities.DossierMedical;
 import com.example.cabinetPilot.demo.entities.Patient;
 

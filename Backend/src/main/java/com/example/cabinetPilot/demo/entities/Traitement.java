@@ -1,6 +1,7 @@
 package com.example.cabinetPilot.demo.entities;
 
 import com.example.cabinetPilot.demo.enums.TraitementStatutEnum;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -77,5 +78,6 @@ public class Traitement {
 
     @ManyToOne
     @JoinColumn(name = "consultation_id")
+    @JsonIgnore
     private Consultation consultation;
 }

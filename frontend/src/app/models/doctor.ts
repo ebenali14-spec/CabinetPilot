@@ -6,22 +6,26 @@ export interface Doctor extends User {
 }
 // models/note.model.ts
 export interface Note {
+  id?:number;
   contenu: string;
 }
 
 // models/diagnostic.model.ts
 export interface Diagnostic {
+  id?:number;
   description: string;
   code: string;
 }
 
 // models/ordonnance.model.ts
 export interface Ordonnance {
+  id?:number;
   medicaments: string[];
 }
 
 // models/traitement.model.ts
 export interface Traitement {
+  id?:number;
   description: string;
   dateDebut: string;
   dateFin: string;
@@ -38,6 +42,16 @@ export interface CreateConsultation {
   doctorId?: number;
   notes: string[];
   diagnostics: Diagnostic[];
+  ordonnances: Ordonnance[];
+  traitements: Traitement[];
+}
+export interface Consultation {
+  idConsultation: number;
+  date: string; // ou Date si tu convertis
+  motif: string;
+
+  diagnostics: Diagnostic[];
+  notes: Note[];
   ordonnances: Ordonnance[];
   traitements: Traitement[];
 }
