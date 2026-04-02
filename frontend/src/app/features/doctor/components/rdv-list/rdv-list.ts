@@ -27,7 +27,7 @@ export class RdvList implements OnInit {
   }
   ngOnInit(): void {
     this.appSer.getAllApointments().subscribe(d=>{this.list=d
-       console.log (this.urlChemin())
+       console.log (d)
     })
    
   }
@@ -43,6 +43,15 @@ annuler(a:AppointmentDTO){
       this.errorMsg=err.message
     }
   })
+}
+canCreateConsultation(rdv: AppointmentDTO): boolean {
+  const now = new Date().getTime();
+  const rdvTime = new Date(rdv.date).getTime();
+
+  const beforeWindow = 20 * 60 * 1000; // 20 min
+  const afterWindow = 2 * 60 * 60 * 1000; // 2h
+
+  return now >= (rdvTime - beforeWindow) && now <= (rdvTime + afterWindow);
 }
 delete(a:AppointmentDTO){
    this.successMsg=""

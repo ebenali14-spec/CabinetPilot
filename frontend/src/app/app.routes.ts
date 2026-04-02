@@ -13,7 +13,6 @@ import { Availability } from './features/staff/components/availability/availabil
 import { PatientDetails } from './features/sharedMedicals/components/patient-details/patient-details';
 import { RdvListPatient } from './features/patient/components/rdv-list-patient/rdv-list-patient';
 import { NewRdv } from './features/patient/components/new-rdv/new-rdv';
-import { RdvDetailsPatient } from './features/patient/components/rdv-details-patient/rdv-details-patient';
 import { Home } from './features/visitor/components/home/home';
 import { Login } from './features/visitor/components/login/login';
 import { ConsultationAdd } from './features/doctor/components/consultation-add/consultation-add';
@@ -79,7 +78,6 @@ export const routes: Routes = [
         { path: "medicalRec/consultations/:cid", component: ConsultationDetailsPatient },
         {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient},
             {path:"rdvs/newRdv",title:"Nouveau rdv",component:NewRdv},
-        {path:"rdvs/:rid",title:"Details rdv",component:RdvDetailsPatient},
         {path:"profil",title:"Parametres profil",component:GestionProfil},
         { path: '', redirectTo: 'dash',pathMatch:"full" }
 

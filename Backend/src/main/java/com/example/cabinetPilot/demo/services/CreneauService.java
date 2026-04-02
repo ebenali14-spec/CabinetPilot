@@ -4,6 +4,7 @@ import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
 import com.example.cabinetPilot.demo.dtos.CreneauDTO;
 import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
 import com.example.cabinetPilot.demo.entities.*;
+import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
 import com.example.cabinetPilot.demo.repositories.CreneauRepository;
 import com.example.cabinetPilot.demo.repositories.DoctorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +21,8 @@ public class CreneauService implements ICreneauService {
     DoctorRepository doctorRepository;
     @Autowired
     CreneauRepository creneauRepository;
+    @Autowired
+    AppointmentRepository appointmentRepository;
     @Override
     public List<CreneauDTO> generateCreneaux(CreneauGenerateDTO dto) {
         Doctor doctor=doctorRepository.findById(dto.getDoctorId()).orElseThrow(()->new RuntimeException("Médecin non trouvé"));
@@ -36,13 +39,14 @@ public class CreneauService implements ICreneauService {
             creneaux.add(c);
             current=current.plusMinutes(dto.getDuree()+dto.getPause());
         } return creneauRepository.saveAll(creneaux) .stream()
-                .map(CreneauDTO::new)
+                .map(c->new CreneauDTO(c,!appointmentRepository.existsByCreneau_Id(c.getId())))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<CreneauDTO> getAllCreneaux() {
-        return creneauRepository.findAll().stream().map(CreneauDTO::new)
+        return creneauRepository.findAll().stream()
+                 .map(c->new CreneauDTO(c,!appointmentRepository.existsByCreneau_Id(c.getId())))
                 .collect(Collectors.toList());
     }
 

@@ -12,20 +12,29 @@ public class CreneauDTO {
     private LocalTime heureDebut;
     private LocalTime heureFin;
     private int duree;
-    private boolean disponible;
+    private boolean disponible; // a definir par staff
+    private boolean nonReserve ; // pour  savoir si on peut le rendre dispo again or not
 
 
     public CreneauDTO() {
     }
-    public CreneauDTO(Creneau creneau) {
+    public CreneauDTO(Creneau creneau,boolean notreserved ) {
         this.doctorId = creneau.getDoctor().getIdUser();
         this.idDTO=creneau.getId();
         this.jour = creneau.getDateHeure().toLocalDate();
         this.heureDebut = creneau.getDateHeure().toLocalTime();
         this.disponible= creneau.isDisponible();
-
+        this.nonReserve=notreserved;
         this.duree = creneau.getDuree();
         this.heureFin = this.heureDebut.plusMinutes(this.duree);
+    }
+
+    public boolean isNonReserve() {
+        return nonReserve;
+    }
+
+    public void setNonReserve(boolean nonReserve) {
+        this.nonReserve = nonReserve;
     }
 
     public int getDoctorId() {

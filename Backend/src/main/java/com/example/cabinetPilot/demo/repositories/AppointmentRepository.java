@@ -14,5 +14,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Integer
     int countByPatient_IdUserAndStatut(int idPatient, AppointmentStatus statut);
    Optional<Appointment> findFirstByPatient_IdUserAndDateAfterOrderByDateAsc(int patientId, LocalDateTime now);
    List<Appointment> findAllByPatient_IdUser(int idPatient);
+   boolean existsByCreneau_Id(int id);
 
 }

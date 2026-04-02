@@ -12,4 +12,5 @@ export class ConsultService {
  createConsultation(payload:CreateConsultation):Observable<ResDTO>{
   return this.http.post<ResDTO>(URL,payload)
  }
+ 
 }

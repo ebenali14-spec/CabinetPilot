@@ -1,94 +1,167 @@
 <div class="container py-4">
 
-  <!-- Header -->
+  <!-- HEADER -->
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h3 class="mb-0">Votre dossier médical</h3>
+    <h3 class="mb-0">Mon dossier médical</h3>
+    <button class="btn btn-outline-secondary" onclick="history.back()">Retour</button>
+  </div>
 
-    <!-- Filter -->
-    <div class="d-flex gap-2 align-items-center">
-      <label class="form-label mb-0">Période :</label>
-      <select class="form-select form-select-sm" style="width: 200px;">
-        <option>Dernier mois</option>
-        <option>3 derniers mois</option>
-        <option>6 derniers mois</option>
-        <option>1 an</option>
-        <option>Toutes</option>
-      </select>
+  @if(dossier) {
+
+  <!-- INFOS PERSONNELLES -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">
+      Informations personnelles
+    </div>
+    <div class="card-body p-0">
+      <table class="table mb-0 table-bordered align-middle">
+        <tbody>
+          <tr>
+            <th>Nom</th>
+            <td>{{ dossier.nom }}</td>
+            <th>Prénom</th>
+            <td>{{ dossier.prenom }}</td>
+          </tr>
+          <tr>
+            <th>Email</th>
+            <td>{{ dossier.email }}</td>
+            <th>Téléphone</th>
+            <td>{{ dossier.telephone }}</td>
+          </tr>
+          <tr>
+            <th>Date de naissance</th>
+            <td>{{ dossier.dateNaissance }}</td>
+            <th>Sexe</th>
+            <td>{{ dossier.sexe }}</td>
+          </tr>
+          <tr>
+            <th>Adresse</th>
+            <td colspan="3">{{ dossier.adresse }}</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
-  <!-- Consultations Grid -->
-  <div class="row g-3">
-
-    <!-- Card 1 -->
-    <div class="col-md-4">
-      <div class="card shadow-sm h-100">
-        <div class="card-body">
-
-          <h6 class="card-title">Consultation du 12 Avril 2025</h6>
-
-          <p class="mb-1"><strong>Médecin:</strong> Dr. X</p>
-          <p class="mb-1"><strong>Spécialité:</strong> Cardiologie</p>
-          <p class="mb-1"><strong>Diagnostic:</strong> Contrôle général</p>
-
-          <span class="badge bg-success mb-3">Terminée</span>
-
-          <div>
-            <a href="#" class="btn btn-primary btn-sm w-100">
-              Voir plus
-            </a>
-          </div>
-
-        </div>
-      </div>
+  <!-- INFOS MEDICALES -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">
+      Informations médicales
     </div>
+    <div class="card-body">
 
-    <!-- Card 2 -->
-    <div class="col-md-4">
-      <div class="card shadow-sm h-100">
-        <div class="card-body">
-
-          <h6 class="card-title">Consultation du 02 Mars 2025</h6>
-
-          <p class="mb-1"><strong>Médecin:</strong> Dr. Y</p>
-          <p class="mb-1"><strong>Spécialité:</strong> Dermatologie</p>
-          <p class="mb-1"><strong>Diagnostic:</strong> Consultation peau</p>
-
-          <span class="badge bg-success mb-3">Terminée</span>
-
-          <div>
-            <a href="#" class="btn btn-primary btn-sm w-100">
-              Voir plus
-            </a>
-          </div>
-
-        </div>
+      <div class="mb-3">
+        <strong>Groupe sanguin :</strong>
+        <span class="badge bg-dark ms-2">{{ dossier.groupeSanguin }}</span>
       </div>
-    </div>
 
-    <!-- Card 3 -->
-    <div class="col-md-4">
-      <div class="card shadow-sm h-100">
-        <div class="card-body">
-
-          <h6 class="card-title">Consultation du 15 Janvier 2025</h6>
-
-          <p class="mb-1"><strong>Médecin:</strong> Dr. Z</p>
-          <p class="mb-1"><strong>Spécialité:</strong> Généraliste</p>
-          <p class="mb-1"><strong>Diagnostic:</strong> Suivi</p>
-
-          <span class="badge bg-warning text-dark mb-3">En cours</span>
-
-          <div>
-            <a href="#" class="btn btn-primary btn-sm w-100">
-              Voir plus
-            </a>
-          </div>
-
-        </div>
+      <div class="mb-3">
+        <strong>Allergies :</strong><br>
+        @if(dossier.allergies.length === 0) {
+          <span class="badge bg-success mt-1">Aucune allergie</span>
+        } @else {
+          @for(a of dossier.allergies; track $index) {
+            <span class="badge bg-danger me-1 mt-1">{{ a }}</span>
+          }
+        }
       </div>
-    </div>
 
+      <div class="mb-3">
+        <strong>Antécédents médicaux :</strong><br>
+        @if(dossier.antecedentsMedicaux.length === 0) {
+          <span class="badge bg-success mt-1">Aucun</span>
+        } @else {
+          @for(a of dossier.antecedentsMedicaux; track $index) {
+            <span class="badge bg-warning text-dark me-1 mt-1">{{ a }}</span>
+          }
+        }
+      </div>
+
+      <div>
+        <strong>Maladies chroniques :</strong><br>
+        @if(dossier.maladiesChroniques.length === 0) {
+          <span class="badge bg-success mt-1">Aucune</span>
+        } @else {
+          @for(a of dossier.maladiesChroniques; track $index) {
+            <span class="badge bg-secondary me-1 mt-1">{{ a }}</span>
+          }
+        }
+      </div>
+
+    </div>
   </div>
 
+  <!-- RENDEZ-VOUS -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-light fw-bold">
+      Mes rendez-vous
+    </div>
+
+    <div class="card-body p-0">
+      @if(appointments.length === 0) {
+        <div class="p-3 text-center text-muted">
+          Aucun rendez-vous
+        </div>
+      } @else {
+        <table class="table mb-0 table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Date</th>
+              <th>Statut</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(rdv of appointments; track $index) {
+              <tr>
+                <td>{{ rdv.date | date }}</td>
+                <td>
+                  <span class="badge bg-secondary">{{ rdv.statut }}</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+
+  <!-- CONSULTATIONS -->
+  <div class="card shadow-sm">
+    <div class="card-header bg-light fw-bold">
+      Historique des consultations
+    </div>
+
+    <div class="card-body p-0">
+      @if(dossier.consultations.length === 0) {
+        <div class="p-3 text-center text-muted">
+          Aucune consultation enregistrée
+        </div>
+      } @else {
+        <table class="table mb-0 table-hover align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Date</th>
+              <th>Motif</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(c of dossier.consultations; track $index) {
+              <tr>
+                <td>{{ c.date }}</td>
+                <td>{{ c.motif }}</td>
+                <td class="text-end">
+                  <button class="btn btn-sm btn-outline-primary" [routerLink]="['/patient/medicalRec/consultations',c.id]">
+                    Voir
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  </div>
+
+  }
 </div>

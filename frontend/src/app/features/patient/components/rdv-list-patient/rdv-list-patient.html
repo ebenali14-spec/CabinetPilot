@@ -58,14 +58,14 @@
               Annuler
             </button>}
              @if (a.statut==="ANNULE") {
-            <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
+            <button class="btn btn-danger btn-sm w-50" (click)="(a)">
               Supprimer
             </button>}
              @if (a.statut==="EFFECTUE") {
             <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
              Voir consultation
             </button>}
-             <button class="btn btn-success btn-sm w-50" (click)="annuler(a)">
+             <button class="btn btn-success btn-sm w-50" [routerLink]="">
              Acceder a votre dossier medical
             </button>
           </div>

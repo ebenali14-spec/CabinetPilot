@@ -43,7 +43,7 @@
           <p class="mb-1"><strong>Heure:</strong> {{a.date | date:'hh:mm'}} </p>
           <p class="mb-1"><strong>Médecin:</strong> Dr {{a.nomDoctor}} {{a.prenomDoctor}} </p>
 
-          <span  class=" px-2 py-1 rounded fw-semibold text-dark m-2 "
+          <span  class=" px-2 py-1  rounded fw-semibold text-light m-2 "
   [class.bg-success]="a.statut === 'EFFECTUE'"
   [class.bg-warning]="a.statut === 'CONFIRME'"
   [class.bg-danger]="a.statut === 'ANNULE'">
@@ -57,7 +57,12 @@
 @if(a.statut==="CONFIRME"){
 <button class="btn btn-danger btn-sm w-50" (click)="annuler(a)">
               Annuler
-            </button>}
+            </button>
+ @if(canCreateConsultation(a) && getState()=='doctor'){         
+<button class="btn btn-success btn-sm w-50" [routerLink]="`/doc/medicalRec/consultations/new/patient/${a.idPatient}/rdv/${a.id}`">
+              Creer Consultation
+            </button>       }   
+          }
             <button class="btn btn-primary btn-sm w-50" [routerLink]="[this.urlChemin(),a.idPatient]">
               Voir
             </button>

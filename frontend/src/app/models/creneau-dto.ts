@@ -6,6 +6,7 @@ export interface CreneauDTO {
     duree: number;
     idDTO:number;
     disponible:boolean;
+    nonReserve?:boolean
 }
 export interface ConsultationDTO {
   id: number;

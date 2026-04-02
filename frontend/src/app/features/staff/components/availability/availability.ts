@@ -20,6 +20,7 @@ export class Availability implements OnInit {
   cnreauService:CreneauService=inject(CreneauService)
   ngOnInit(): void {
     this.cnreauService.getAllCreneaux().subscribe(d=>{this.listCreneaux=d
+       console.log(d)
       this.groupByJour();
     })
   }
@@ -33,8 +34,12 @@ groupByJour() {
   }, {} as { [key: string]: CreneauDTO[] });
 }
 toggleDisponibilite(creneau: CreneauDTO) {
-  ;
-
+if (!creneau.nonReserve) {
+    this.errorMsg = "Impossible de modifier : ce créneau est déjà réservé.";
+    this.sucessMsg = '';
+    setTimeout(() => this.errorMsg = '', 3000);
+    return;
+  }
 this.cnreauService.updateDisponibilite(!creneau.disponible,creneau.idDTO).subscribe({
     next: (res) => {
       this.sucessMsg =res.message  
