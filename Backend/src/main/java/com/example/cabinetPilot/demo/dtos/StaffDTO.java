@@ -1,6 +1,6 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.dtos;
 
-import com.example.cabinetPilot.demo.enums.UserRole;
+import com.example.cabinetPilot.demo.entities.Staff;
 
 public class StaffDTO {
     private int idUser;
@@ -11,6 +11,9 @@ public class StaffDTO {
     private String telephone;
     private String poste;
     private String role;
+
+    public StaffDTO() {
+    }
 
     public StaffDTO(Staff staff){
         this.idUser = staff.getIdUser();

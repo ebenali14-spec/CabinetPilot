@@ -19,7 +19,6 @@ import { ConsultationAdd } from './features/doctor/components/consultation-add/c
 import { Error404 } from './features/sharedAll/components/error404/error404';
 import { DashStaff } from './features/staff/components/dash-staff/dash-staff';
 import { LoginAdmin } from './features/visitor/components/login-admin/login-admin';
-import { GestionProfil } from './features/sharedAll/components/gestion-profil/gestion-profil';
 import { authGuard } from './auth-guard';
 import { StaffList } from './features/doctor/components/staff-list/staff-list';
 import { StaffAdd } from './features/doctor/components/staff-add/staff-add';
@@ -28,11 +27,14 @@ import { NewCreneau } from './features/staff/components/new-creneau/new-creneau'
 import { MedicalRecordDoc } from './features/doctor/components/medical-record-doc/medical-record-doc';
 import { CreadteMedicalRecord } from './features/doctor/components/creadte-medical-record/creadte-medical-record';
 import { DetailsCOnsultation } from './features/sharedMedicals/components/details-consultation/details-consultation';
+import { GestionProfilDoc } from './features/doctor/components/gestion-profil-doc/gestion-profil-doc';
+import { GestionProfilStaff } from './features/staff/components/gestion-profil-staff/gestion-profil-staff';
+import { GestionProfilPatient } from './features/patient/components/gestion-profil-patient/gestion-profil-patient';
 
 export const routes: Routes = [
     {path:"doc",component:DoctorLayout,canActivate:[authGuard],children:[        
         {path:"dash",title:"Dashboard",component:DashboardDoc},
-        {path:"profil",title:"Parametres profil",component:GestionProfil},
+        {path:"profil",title:"Parametres profil",component:GestionProfilDoc},
         {path:"staff",title:"Votre staff",component:StaffList},
         {path:"staff/add",title:"Votre staff",component:StaffAdd},
         {path:"staff/:id",title:"Détails staff",component:StaffDetails},
@@ -55,7 +57,7 @@ export const routes: Routes = [
 
     {path:"staff",component:StaffLayout,canActivate:[authGuard],children:[
         {path:"dash",title:"Dashboard",component:DashStaff},
-        {path:"profil",title:"Parametres profil",component:GestionProfil},
+        {path:"profil",title:"Parametres profil",component:GestionProfilStaff},
         {path:"patients",title:"Patients",component:PatientList},
         {path:"patients/:id",title:"Détails Patient",component:PatientDetails},
         {path:"Rdvs",title:"Rendez-vous",component:RdvList},
@@ -77,7 +79,7 @@ export const routes: Routes = [
         { path: "medicalRec/consultations/:cid", component: DetailsCOnsultation },
         {path:"rdvs",title:"Vos rendez-vous",component:RdvListPatient},
             {path:"rdvs/newRdv",title:"Nouveau rdv",component:NewRdv},
-        {path:"profil",title:"Parametres profil",component:GestionProfil},
+        {path:"profil",title:"Parametres profil",component:GestionProfilPatient},
         { path: '', redirectTo: 'dash',pathMatch:"full" }
 
 

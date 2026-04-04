@@ -7,6 +7,6 @@ export interface Patient extends User {
   idDoctor?:number;
   dossierId?:number;
   hasDossier?:boolean;
-  id?:number;
+  id:number;
 
 }

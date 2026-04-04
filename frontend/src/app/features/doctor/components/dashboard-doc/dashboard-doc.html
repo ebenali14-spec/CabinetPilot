@@ -1,6 +1,6 @@
 <div class="container py-4">
   <div class="p-4 mb-4 rounded-3 bg-light shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <h3 class="mb-1">Bienvenue, Dr. Karim Haddad</h3>
+    <h3 class="mb-1">Bienvenue, Dr. {{infos.nom}} {{infos.prenom}} </h3>
     <div class="d-flex flex-wrap">
       <button class="btn btn-success m-1 fw-bold" type="button">Ajouter une consultation</button>
       <button class="btn btn-dark m-1 fw-bold" type="button">Voir mes patients</button>
@@ -13,7 +13,7 @@
       <div class="card shadow-sm border-0 h-100">
         <div class="card-body">
           <h6 class="text-muted">Consultations aujourd'hui</h6>
-          <h3 class="mb-0">8</h3>
+          <h3 class="mb-0"> {{infos.totalConsultationsAujourdhui}} </h3>
           <small class="text-muted">Total prevu</small>
         </div>
       </div>
@@ -22,7 +22,7 @@
       <div class="card shadow-sm border-0 h-100">
         <div class="card-body">
           <h6 class="text-muted">Patients suivis</h6>
-          <h3 class="mb-0">54</h3>
+          <h3 class="mb-0"> {{infos.totalPatientsAvecRdv}} </h3>
           <small class="text-muted">Actifs</small>
         </div>
       </div>
@@ -30,9 +30,8 @@
     <div class="col-md-4">
       <div class="card shadow-sm border-0 h-100">
         <div class="card-body">
-          <h6 class="text-muted">Rendez-vous en attente</h6>
-          <h3 class="mb-0">3</h3>
-          <small class="text-warning fw-semibold">A valider</small>
+          <h6 class="text-muted"> Total de votre Staff </h6>
+          <h3 class="mb-0"> {{infos.totStaff}} </h3>
         </div>
       </div>
     </div>
@@ -41,26 +40,37 @@
   <div class="card shadow-sm border-0">
     <div class="card-body">
       <h5 class="mb-3">Planning du jour (exemple)</h5>
-      <ul class="list-group list-group-flush">
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <strong>09:00</strong> - Consultation generale avec <strong>Amira S.</strong>
-          </div>
-          <span class="badge text-bg-success">EFFECTUE</span>
-        </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <strong>11:30</strong> - Suivi traitement avec <strong>Yacine B.</strong>
-          </div>
-          <span class="badge text-bg-warning">EN_ATTENTE</span>
-        </li>
-        <li class="list-group-item d-flex justify-content-between align-items-center">
-          <div>
-            <strong>15:00</strong> - Controle post-operatoire avec <strong>Nour A.</strong>
-          </div>
-          <span class="badge text-bg-danger">ANNULE</span>
-        </li>
-      </ul>
+  <div class="table-responsive">
+  <table class="table table-hover align-middle">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">Date & Heure</th>
+        <th scope="col">Type</th>
+        <th scope="col">Patient</th>
+        <th scope="col" class="text-center">Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(p of infos.planningDuJour; track $index) {
+        <tr>
+          <td>
+            <span class="fw-bold">{{ p.date | date:'short' }}</span>
+          </td>
+          <td>Consultation générale</td>
+          <td>{{ p.fullName }}</td>
+          <td class="text-center">
+            <span class="badge rounded-pill fw-bold p-2 text-dark"
+                  [class.bg-success]="p.statut === 'EFFECTUE'"
+                  [class.bg-danger]="p.statut === 'ANNULE'"
+                  [class.bg-warning]="p.statut === 'CONFIRME'">
+              {{ p.statut }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
     </div>
   </div>
 </div>

@@ -28,11 +28,11 @@ idDoc=0
     this.dashSer.getDoctorId().subscribe(d=>{this.idDoc=d
       this.form = this.fb.group({
       doctorId: [this.idDoc, Validators.required],
-      jour: [null, [Validators.required,creneauDateValidator()]],
+      jour: [new Date().toISOString().split('T')[0], [Validators.required,creneauDateValidator()]],
       heureDebut: [null, Validators.required],
       heureFin: [null, Validators.required],
-      duree: [null, Validators.required],
-      pause: [0]
+      duree: [20, Validators.required],
+      pause: [10]
     });
     
     })

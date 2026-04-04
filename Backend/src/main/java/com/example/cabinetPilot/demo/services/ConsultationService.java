@@ -115,11 +115,36 @@ public class ConsultationService implements IConsultationService {
         Consultation consultation=consultationRepository.findById(c.getIdConsultation()).orElseThrow(()->
                 new RuntimeException("Consultation introuvable"));
         consultation.setDate(c.getDate());
-        consultation.setDiagnostics(c.getDiagnostics());
         consultation.setMotif(c.getMotif());
-        consultation.setNotes(c.getNotes());
-        consultation.setOrdonnances(c.getOrdonnances());
-        consultation.setTraitements(c.getTraitements());
+        if(c.getTraitements()!=null){
+            consultation.getTraitements().clear();
+            for (Traitement t:c.getTraitements()){
+                t.setConsultation(consultation);
+                consultation.getTraitements().add(t);
+            }if (c.getNotes() != null) {
+                consultation.getNotes().clear();
+                for (Note n : c.getNotes()) {
+                    n.setConsultation(consultation);
+                    consultation.getNotes().add(n);
+                }
+            }
+
+            if (c.getDiagnostics() != null) {
+                consultation.getDiagnostics().clear();
+                for (Diagnostic d : c.getDiagnostics()) {
+                    d.setConsultation(consultation);
+                    consultation.getDiagnostics().add(d);
+                }
+            }
+
+            if (c.getOrdonnances() != null) {
+                consultation.getOrdonnances().clear();
+                for (Ordonnance o : c.getOrdonnances()) {
+                    o.setConsultation(consultation);
+                    consultation.getOrdonnances().add(o);
+                }
+            }
+        }
         return consultationRepository.save(consultation);
     }
 }

@@ -8,4 +8,5 @@ import javax.print.Doc;
 
 @Repository
 public interface DoctorRepository extends JpaRepository<Doctor,Integer> {
+    int countByStaffsIsNotEmpty();
 }

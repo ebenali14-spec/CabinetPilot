@@ -1,45 +1,35 @@
 <section class="py-5 bg-light">
-  <div class="container">
+  <div class="container text-center">
 
-    <!-- Infos + Image -->
-    <div class="row align-items-center">
+    <!-- Nom -->
+    <h1 class="fw-bold display-5 mb-3">
+      Dr. {{doctor.nom}} {{doctor.prenom}}
+    </h1>
 
-      <!-- Texte -->
-      <div class="col-md-6 text-center text-md-start mb-4 mb-md-0">
-        <h1 class="fw-bold">Dr. XXXX</h1>
+    <!-- Spécialité -->
+    <span class="badge bg-primary fs-6 mb-4 px-3 py-2">
+      {{doctor.specialite}}
+    </span>
 
-        <h4 class="text-primary mb-3">
-          XXXX spécialité
-        </h4>
+    <!-- Description -->
+    <p class="text-muted mx-auto mb-4" style="max-width: 600px;">
+      {{doctor.description || 
+      "Médecin expérimenté offrant des soins de qualité, un accompagnement personnalisé et un suivi médical rigoureux."}}
+    </p>
 
-        <p class="text-muted">
-          description doc
-        </p>
-
-        <p class="text-muted">
-          adresse
-        </p>
-      </div>
-
-      <!-- Image -->
-      <div class="col-md-6 text-center">
-        <img 
-          
-          class="img-fluid rounded shadow"
-          style="max-height: 250px; width: auto; object-fit: contain;"
-          alt="doctor"
-        >
-      </div>
-
+    <!-- Adresse -->
+    <div class="d-flex justify-content-center align-items-center gap-2 text-muted mb-4">
+      <i class="bi bi-geo-alt"></i>
+      <span>{{doctor.adresse || "Adresse non renseignée"}}</span>
     </div>
 
     <!-- Buttons -->
-    <div class="d-flex gap-2 justify-content-center mt-4">
-      <a routerLink="/public/signIn" class="btn btn-primary">
+    <div class="d-flex justify-content-center gap-3">
+      <a routerLink="/public/signIn" class="btn btn-primary px-4">
         S'inscrire
       </a>
 
-      <a routerLink="/public/loginPatients" class="btn btn-primary">
+      <a routerLink="/public/loginPatients" class="btn btn-outline-primary px-4">
         Se connecter
       </a>
     </div>
@@ -49,15 +39,23 @@
 <section class="py-5">
   <div class="container">
 
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Nos Services</h2>
+      <p class="text-muted">Découvrez les fonctionnalités offertes par notre cabinet</p>
+    </div>
+
     <div class="row g-4">
 
       <!-- CARD 1 -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body text-center">
-            <h5 class="card-title">Consultations</h5>
-            <p class="card-text text-muted">
-              Book and manage patient consultations بسهولة.
+        <div class="card h-100 border-0 shadow-sm text-center p-3">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-heart-pulse fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold">Consultations médicales</h5>
+            <p class="text-muted">
+              Bénéficiez de consultations professionnelles avec un suivi adapté à votre état de santé.
             </p>
           </div>
         </div>
@@ -65,11 +63,14 @@
 
       <!-- CARD 2 -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body text-center">
-            <h5 class="card-title">Appointments</h5>
-            <p class="card-text text-muted">
-              Organize schedule and availability.
+        <div class="card h-100 border-0 shadow-sm text-center p-3">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-calendar-check fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold">Gestion des rendez-vous</h5>
+            <p class="text-muted">
+              Planifiez et gérez facilement vos rendez-vous selon vos disponibilités.
             </p>
           </div>
         </div>
@@ -77,20 +78,19 @@
 
       <!-- CARD 3 -->
       <div class="col-md-4">
-        <div class="card h-100 shadow-sm">
-          <div class="card-body text-center">
-            <h5 class="card-title">Patients</h5>
-            <p class="card-text text-muted">
-              Manage patient records and history.
+        <div class="card h-100 border-0 shadow-sm text-center p-3">
+          <div class="card-body">
+            <div class="mb-3">
+              <i class="bi bi-people fs-1 text-primary"></i>
+            </div>
+            <h5 class="fw-bold">Suivi des patients</h5>
+            <p class="text-muted">
+              Accédez à l'historique médical et assurez un suivi efficace de chaque patient.
             </p>
           </div>
         </div>
       </div>
 
-      <!-- tu peux ajouter autant que tu veux -->
-      <!-- Bootstrap fera automatiquement 3 par ligne -->
-
     </div>
-
   </div>
 </section>

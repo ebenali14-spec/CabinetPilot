@@ -15,5 +15,6 @@ public interface AppointmentRepository extends JpaRepository<Appointment,Integer
    Optional<Appointment> findFirstByPatient_IdUserAndDateAfterOrderByDateAsc(int patientId, LocalDateTime now);
    List<Appointment> findAllByPatient_IdUser(int idPatient);
    boolean existsByCreneau_Id(int id);
+   List<Appointment> findByDateBetween(LocalDateTime deb,LocalDateTime fin);
 
 }

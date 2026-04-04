@@ -1,6 +1,4 @@
-package com.example.cabinetPilot.demo.entities;
-
-import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
+package com.example.cabinetPilot.demo.dtos;
 
 public class PatientDashboardDTO {
     private String nom;

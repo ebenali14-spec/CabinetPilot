@@ -1,11 +1,29 @@
 <div class="container py-4">
 
   <!-- Erreur -->
-  @if (errorMsg) {
-    <div class="alert alert-danger">
-      {{ errorMsg }}
+@if(sucessMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-success border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ sucessMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="sucessMsg=''"></button>
+      </div>
     </div>
-  }
+  </div>
+}
+
+@if(errorMsg) {
+  <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div class="toast show align-items-center text-bg-danger border-0">
+      <div class="d-flex">
+        <div class="toast-body">{{ errorMsg }}</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          (click)="errorMsg=''"></button>
+      </div>
+    </div>
+  </div>
+}
 
   <!-- Header -->
   @if (consultation) {

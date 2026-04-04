@@ -1,6 +1,6 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.dtos;
 
-import com.example.cabinetPilot.demo.enums.UserRole;
+import com.example.cabinetPilot.demo.entities.Patient;
 
 import java.time.LocalDate;
 
@@ -24,11 +24,11 @@ public class PatientDTO {
         this.hasDossier = hasDossier;
     }
 
-    // Constructeur vide (nécessaire pour la désérialisation JSON)
+
     public PatientDTO() {
     }
 
-    // Constructeur complet avec tous les champs (sans password)
+
     public PatientDTO(int id, String nom, String prenom, String email, String login,
                       String telephone, LocalDate dateNaissance,
                       String sexe, String adresse,boolean hasDossier) {
@@ -44,9 +44,9 @@ public class PatientDTO {
         this.adresse = adresse;
     }
 
-    // Constructeur pratique pour transformer un Patient en PatientDTO
+
     public PatientDTO(Patient patient) {
-        this.id = patient.getIdUser(); // Assurez-vous que getId() dans User renvoie un int
+        this.id = patient.getIdUser();
         this.nom = patient.getNom();
         this.prenom = patient.getPrenom();
         this.email = patient.getEmail();
@@ -59,7 +59,7 @@ public class PatientDTO {
         this.hasDossier=patient.getDossierMedical()!=null;
     }
 
-    // --- Getters et Setters ---
+
 
     public int getId() { return id; }
     public void setId(int id) { this.id = id; }

@@ -1,9 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ConsultService } from '../../../doctor/services/consultService/consult-service';
 import { Consultation } from '../../../../models/doctor';
 import { ResDTO } from '../../../../models/response-dto';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ConsultationDTO } from '../../../../models/creneau-dto';
 
 @Component({
   selector: 'app-details-consultation',
@@ -16,6 +17,8 @@ activatedR:ActivatedRoute=inject(ActivatedRoute)
 idconsult=0
 editMode=false
 errorMsg=""
+sucessMsg=""
+router=inject(Router)
  form!: FormGroup;
   fb = inject(FormBuilder);
 consultService=inject(ConsultService)
@@ -130,9 +133,30 @@ initForm(data: Consultation) {
     this.editMode = true;
     this.form.enable();
   }
-  save(){
+  save() {
+  this.sucessMsg = "";
+  this.errorMsg = "";
+  
+  let cons: Consultation = this.form.value;
+  cons.date = new Date().toISOString().split('T')[0];
+  cons.idConsultation = this.consultation.idConsultation;
 
-  }
+
+  cons.ordonnances = cons.ordonnances.map((o: any) => ({...o,  medicaments: o.medicaments
+      .split(',')
+      .map((m: string) => m.trim())
+      .filter((m: string) => m.length > 0)
+  }));
+
+  console.log(cons);
+  this.consultService.updateConsultation(cons).subscribe({
+    next: (res) => { this.sucessMsg = res.message
+      this.ngOnInit();
+      setTimeout(()=>{history.back()},2000)
+     },
+    error: (err) => { this.errorMsg = err.error.message }
+  });
+}
   cancelEdit() {
   this.editMode = false;
   this.initForm(this.consultation); 

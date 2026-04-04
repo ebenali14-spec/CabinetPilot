@@ -1,6 +1,5 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
 import com.example.cabinetPilot.demo.dtos.CreneauDTO;
 import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
 import com.example.cabinetPilot.demo.entities.*;
@@ -39,14 +38,14 @@ public class CreneauService implements ICreneauService {
             creneaux.add(c);
             current=current.plusMinutes(dto.getDuree()+dto.getPause());
         } return creneauRepository.saveAll(creneaux) .stream()
-                .map(c->new CreneauDTO(c,!appointmentRepository.existsByCreneau_Id(c.getId())))
+                .map(c->new CreneauDTO(c, appointmentRepository.existsByCreneau_Id(c.getId())))
                 .collect(Collectors.toList());
     }
 
     @Override
     public List<CreneauDTO> getAllCreneaux() {
         return creneauRepository.findAll().stream()
-                 .map(c->new CreneauDTO(c,!appointmentRepository.existsByCreneau_Id(c.getId())))
+                 .map(c->new CreneauDTO(c, appointmentRepository.existsByCreneau_Id(c.getId())))
                 .collect(Collectors.toList());
     }
 

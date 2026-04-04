@@ -3,6 +3,11 @@ import { User } from "./user";
 export interface Doctor extends User {
   specialite: string;
   numeroOrdre: string;
+  
+  adresse: string ;
+  description: string ;
+  idCabinet: number;
+  telephoneCabinet: string 
 }
 // models/note.model.ts
 export interface Note {
@@ -54,4 +59,18 @@ export interface Consultation {
   notes: Note[];
   ordonnances: Ordonnance[];
   traitements: Traitement[];
+}
+export interface PlanningItemDTO {
+  date: string | Date;
+  fullName: string;
+  statut: 'CONFIRME' | 'ANNULE' | 'EFFECTUE'; // Ajustez selon vos énumérations
+}
+
+export interface DashDoc {
+  nom: string;
+  prenom: string;
+  totalConsultationsAujourdhui: number;
+  totalPatientsAvecRdv: number;
+  planningDuJour: PlanningItemDTO[];
+  totStaff:number;
 }

@@ -19,6 +19,7 @@ getState() {
   localStorage.clear();
   if(this.getState()==="visiteur")
   this.router.navigate(['public/loginPatients']);
+
 else   this.router.navigate(['public/loginAdmin']);
 
 }

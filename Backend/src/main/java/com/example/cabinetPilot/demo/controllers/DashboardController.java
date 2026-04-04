@@ -1,6 +1,8 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.entities.PatientDashboardDTO;
+import com.example.cabinetPilot.demo.dtos.DoctorDashboardDTO;
+import com.example.cabinetPilot.demo.dtos.PatientDashboardDTO;
+import com.example.cabinetPilot.demo.entities.ResDTO;
 import com.example.cabinetPilot.demo.services.IserviceDashboard;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -25,5 +27,23 @@ public class DashboardController {
     @GetMapping("/docId")
     public int getDocID(){
         return serviceDashboard.getdocId();
+    }
+    @GetMapping("/doctor/{id}")
+    public ResponseEntity<?> getDashDoc(@PathVariable("id") int id){
+        try{
+            DoctorDashboardDTO dc=serviceDashboard.getDoctorDashboard(id);
+            return ResponseEntity.ok(dc);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
+        }
+    }
+    @GetMapping("/staff/{id}")
+    public ResponseEntity<?> getDashStaff(@PathVariable("id") int id){
+        try{
+            DoctorDashboardDTO dc=serviceDashboard.getStaffDashboard(id);
+            return ResponseEntity.ok(dc);
+        } catch (RuntimeException e){
+            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
+        }
     }
 }

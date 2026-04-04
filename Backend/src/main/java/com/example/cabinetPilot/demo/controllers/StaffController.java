@@ -2,7 +2,7 @@ package com.example.cabinetPilot.demo.controllers;
 
 import com.example.cabinetPilot.demo.entities.ResponseDTO;
 import com.example.cabinetPilot.demo.entities.Staff;
-import com.example.cabinetPilot.demo.entities.StaffDTO;
+import com.example.cabinetPilot.demo.dtos.StaffDTO;
 import com.example.cabinetPilot.demo.services.IStaffService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
