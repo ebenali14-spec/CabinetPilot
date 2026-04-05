@@ -1,14 +1,14 @@
 import { Component, inject } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormHelper } from '../../../../helpers/form-helper';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MedicalRecService } from '../../services/medicalRecService/medical-rec-service';
 import { CreateDossierDTO } from '../../../../models/medical-rec';
 import { ResDTO } from '../../../../models/response-dto';
 
 @Component({
   selector: 'app-creadte-medical-record',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './creadte-medical-record.html',
   styleUrl: './creadte-medical-record.css',
 })

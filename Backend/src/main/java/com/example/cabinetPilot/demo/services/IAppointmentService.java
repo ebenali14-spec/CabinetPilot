@@ -1,8 +1,8 @@
 package com.example.cabinetPilot.demo.services;
 
 import com.example.cabinetPilot.demo.entities.Appointment;
-import com.example.cabinetPilot.demo.dtos.AppointmentCreateDTO;
-import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
+import com.example.cabinetPilot.demo.entities.dtos.AppointmentCreateDTO;
+import com.example.cabinetPilot.demo.entities.dtos.AppointmentDTO;
 
 import java.util.List;
 

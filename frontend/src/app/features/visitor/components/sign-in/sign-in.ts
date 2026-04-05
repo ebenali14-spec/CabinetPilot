@@ -2,14 +2,14 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { AuthService } from '../../services/authSerivce/auth-service';
 import { Patient } from '../../../../models/patient';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { dateNaissanceValidator } from '../../../../helpers/date-naissance.validator';
 import { FormHelper } from '../../../../helpers/form-helper';
 import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardServiceAllUsers/dashboard-service-all-users';
 
 @Component({
   selector: 'app-sign-in',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './sign-in.html',
   styleUrl: './sign-in.css',
 })

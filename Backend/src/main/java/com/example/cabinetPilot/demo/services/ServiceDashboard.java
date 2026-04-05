@@ -1,11 +1,11 @@
 package com.example.cabinetPilot.demo.services;
-import com.example.cabinetPilot.demo.dtos.DoctorDashboardDTO;
-import com.example.cabinetPilot.demo.dtos.Planing;
+import com.example.cabinetPilot.demo.entities.dtos.DoctorDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.Planing;
 import com.example.cabinetPilot.demo.entities.Appointment;
-import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
+import com.example.cabinetPilot.demo.entities.dtos.AppointmentDTO;
 import com.example.cabinetPilot.demo.entities.Doctor;
 import com.example.cabinetPilot.demo.entities.Patient;
-import com.example.cabinetPilot.demo.dtos.PatientDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDashboardDTO;
 import com.example.cabinetPilot.demo.entities.Staff;
 import com.example.cabinetPilot.demo.enums.AppointmentStatus;
 import com.example.cabinetPilot.demo.repositories.*;
@@ -15,7 +15,6 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
 
 @Service
 public class ServiceDashboard implements IserviceDashboard {

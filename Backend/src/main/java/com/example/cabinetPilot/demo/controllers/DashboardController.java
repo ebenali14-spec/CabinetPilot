@@ -1,8 +1,8 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.dtos.DoctorDashboardDTO;
-import com.example.cabinetPilot.demo.dtos.PatientDashboardDTO;
-import com.example.cabinetPilot.demo.entities.ResDTO;
+import com.example.cabinetPilot.demo.entities.dtos.DoctorDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ResDTO;
 import com.example.cabinetPilot.demo.services.IserviceDashboard;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

@@ -1,8 +1,7 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
-import com.example.cabinetPilot.demo.dtos.CreneauDTO;
-import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauGenerateDTO;
 
 import java.util.List;
 

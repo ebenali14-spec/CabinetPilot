@@ -1,5 +1,5 @@
 import { Component, inject, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ConsultService } from '../../../doctor/services/consultService/consult-service';
 import { Consultation } from '../../../../models/doctor';
 import { ResDTO } from '../../../../models/response-dto';
@@ -8,7 +8,7 @@ import { ConsultationDTO } from '../../../../models/creneau-dto';
 
 @Component({
   selector: 'app-details-consultation',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './details-consultation.html',
   styleUrl: './details-consultation.css',
 })

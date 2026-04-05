@@ -2,11 +2,15 @@
   <div class="p-4 mb-4 rounded-3 bg-light shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2">
     <h3 class="mb-1">Bienvenue, {{infos.nom}} {{infos.prenom}} (Staff)</h3>
     
-    <div class="d-flex flex-wrap">
-      <button class="btn btn-primary m-1 fw-bold" type="button">Ajouter un patient</button>
-      <button class="btn btn-success m-1 fw-bold" type="button">Confirmer un rendez-vous</button>
-      <button class="btn btn-dark m-1 fw-bold" type="button">Voir l'agenda</button>
-    </div>
+    <div class="d-flex gap-2">
+       <button class="btn btn-dark px-3" routerLink="/staff/patients">
+          Patients
+        </button>
+       
+        <button class="btn btn-secondary px-3" routerLink="/staff/Rdvs">
+          Rendez-vous
+        </button>
+      </div>
   </div>
 
   <div class="card shadow-sm border-0">

@@ -1,6 +1,7 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.ConsultationDetailsDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ConsultationDetailsDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreateConsultationDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.enums.AppointmentStatus;
 import com.example.cabinetPilot.demo.repositories.AppointmentRepository;

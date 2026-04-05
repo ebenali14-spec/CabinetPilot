@@ -1,11 +1,11 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.dtos.CabinetDoctorDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CabinetDoctorDTO;
 import com.example.cabinetPilot.demo.entities.Doctor;
 import com.example.cabinetPilot.demo.entities.Patient;
-import com.example.cabinetPilot.demo.dtos.PatientDTO;
-import com.example.cabinetPilot.demo.entities.ResDTO;
-import com.example.cabinetPilot.demo.dtos.StaffDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ResDTO;
+import com.example.cabinetPilot.demo.entities.dtos.StaffDTO;
 import com.example.cabinetPilot.demo.services.IGestionProfilService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

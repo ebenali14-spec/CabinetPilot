@@ -1,6 +1,14 @@
 <section class="py-5 bg-light">
   <div class="container text-center">
-
+@if(!doctor){
+<div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+  <div class="alert alert-warning">
+    Ce contenu est introuvable.
+  </div>
+  <button class="btn btn-primary" onclick="history.back()">
+    Retour
+  </button>
+</div>}@else{
     <!-- Nom -->
     <h1 class="fw-bold display-5 mb-3">
       Dr. {{doctor.nom}} {{doctor.prenom}}
@@ -33,7 +41,7 @@
         Se connecter
       </a>
     </div>
-
+  }
   </div>
 </section>
 <section class="py-5">

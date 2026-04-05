@@ -2,10 +2,11 @@ import { Component, inject, OnInit } from '@angular/core';
 import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardServiceAllUsers/dashboard-service-all-users';
 import { DashDoc } from '../../../../models/doctor';
 import { DatePipe, KeyValuePipe } from '@angular/common';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-dashboard-doc',
-  imports: [DatePipe
+  imports: [DatePipe,RouterLink
   ],
   templateUrl: './dashboard-doc.html',
   styleUrl: './dashboard-doc.css',

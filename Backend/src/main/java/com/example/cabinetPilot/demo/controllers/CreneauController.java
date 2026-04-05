@@ -1,16 +1,14 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.dtos.ChangeDispoCreneau;
-import com.example.cabinetPilot.demo.dtos.CreneauDTO;
-import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
-import com.example.cabinetPilot.demo.entities.ResDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauGenerateDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ResDTO;
 import com.example.cabinetPilot.demo.services.ICreneauService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @CrossOrigin(origins = "http://localhost:4200")

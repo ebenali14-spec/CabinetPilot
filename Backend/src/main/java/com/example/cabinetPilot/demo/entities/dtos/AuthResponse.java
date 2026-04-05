@@ -1,4 +1,4 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 import com.example.cabinetPilot.demo.enums.UserRole;
 

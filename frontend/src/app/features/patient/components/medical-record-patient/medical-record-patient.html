@@ -2,8 +2,9 @@
 
   <!-- HEADER -->
   <div class="d-flex justify-content-between align-items-center mb-4">
-    <h3 class="mb-0">Mon dossier médical</h3>
-    <button class="btn btn-secondary" onclick="history.back()">Retour</button>
+     <h3 class="mb-0">Mon dossier médical</h3>
+         <button class="btn btn-secondary" routerLink="/patient/dash" >Retour</button>
+
   </div>
 
   @if(dossier) {
@@ -169,5 +170,13 @@
     </div>
   </div>
 
-  }
+  }@else {
+  <div class="d-flex flex-column justify-content-center align-items-center vh-100 text-center">
+  <div class="alert alert-warning">
+    Vous n'avez pas un dossier médical 
+  </div>
+  <button class="btn btn-primary" onclick="history.back()">
+    Retour
+  </button>
+</div>}
 </div>

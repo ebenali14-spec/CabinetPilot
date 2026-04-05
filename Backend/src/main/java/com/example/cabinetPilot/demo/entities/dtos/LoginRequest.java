@@ -1,4 +1,4 @@
-package com.example.cabinetPilot.demo.entities;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 public class LoginRequest {
     private String login;

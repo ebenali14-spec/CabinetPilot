@@ -1,4 +1,4 @@
-package com.example.cabinetPilot.demo.dtos;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 import com.example.cabinetPilot.demo.entities.Consultation;
 

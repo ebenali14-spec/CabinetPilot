@@ -14,7 +14,9 @@ export class PatientList implements OnInit {
   list!:Patient[]
   getState(){
     let st=localStorage.getItem("state")
-    return st=='doctor'?'doc':'staff'
+    if( st=='doctor')
+      return "doc"
+    return st
   }
   ngOnInit(): void {
     this.patSer.getAllPatients().subscribe(d=>this.list=d)

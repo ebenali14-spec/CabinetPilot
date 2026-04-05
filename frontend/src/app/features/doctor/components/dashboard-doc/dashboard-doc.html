@@ -1,76 +1,123 @@
 <div class="container py-4">
-  <div class="p-4 mb-4 rounded-3 bg-light shadow-sm d-flex justify-content-between align-items-center flex-wrap gap-2">
-    <h3 class="mb-1">Bienvenue, Dr. {{infos.nom}} {{infos.prenom}} </h3>
-    <div class="d-flex flex-wrap">
-      <button class="btn btn-success m-1 fw-bold" type="button">Ajouter une consultation</button>
-      <button class="btn btn-dark m-1 fw-bold" type="button">Voir mes patients</button>
-      <button class="btn btn-primary m-1 fw-bold" type="button">Consulter l'agenda</button>
+
+  <!-- HEADER -->
+  <div class="bg-white shadow-sm rounded-3 p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+      
+      <div>
+        <h4 class="mb-1 fw-bold">
+          Bienvenue, Dr. {{infos.nom}} {{infos.prenom}}
+        </h4>
+
+      </div>
+
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-dark px-3" routerLink="/doc/patients">
+          Patients
+        </button>
+        <button class="btn btn-info px-3" routerLink="/doc/staff">
+          Staff
+        </button>
+        <button class="btn btn-secondary px-3" routerLink="/doc/Rdvs">
+          Rendez-vous
+        </button>
+      </div>
+
     </div>
   </div>
 
+  <!-- STATS -->
   <div class="row g-3 mb-4">
+
     <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
+      <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <h6 class="text-muted">Consultations aujourd'hui</h6>
-          <h3 class="mb-0"> {{infos.totalConsultationsAujourdhui}} </h3>
-          <small class="text-muted">Total prevu</small>
+          <small class="text-muted">Consultations aujourd'hui</small>
+          <h2 class="fw-bold mb-0 mt-2">
+            {{infos.totalConsultationsAujourdhui}}
+          </h2>
+          <small class="text-muted">Total prévu</small>
         </div>
       </div>
     </div>
+
     <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
+      <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <h6 class="text-muted">Patients suivis</h6>
-          <h3 class="mb-0"> {{infos.totalPatientsAvecRdv}} </h3>
+          <small class="text-muted">Patients suivis</small>
+          <h2 class="fw-bold mb-0 mt-2">
+            {{infos.totalPatientsAvecRdv}}
+          </h2>
           <small class="text-muted">Actifs</small>
         </div>
       </div>
     </div>
+
     <div class="col-md-4">
-      <div class="card shadow-sm border-0 h-100">
+      <div class="card border-0 shadow-sm h-100">
         <div class="card-body">
-          <h6 class="text-muted"> Total de votre Staff </h6>
-          <h3 class="mb-0"> {{infos.totStaff}} </h3>
+          <small class="text-muted">Staff total</small>
+          <h2 class="fw-bold mb-0 mt-2">
+            {{infos.totStaff}}
+          </h2>
         </div>
       </div>
     </div>
+
   </div>
 
-  <div class="card shadow-sm border-0">
+  <!-- TABLE -->
+  <div class="card border-0 shadow-sm">
     <div class="card-body">
-      <h5 class="mb-3">Planning du jour (exemple)</h5>
-  <div class="table-responsive">
-  <table class="table table-hover align-middle">
-    <thead class="table-light">
-      <tr>
-        <th scope="col">Date & Heure</th>
-        <th scope="col">Type</th>
-        <th scope="col">Patient</th>
-        <th scope="col" class="text-center">Statut</th>
-      </tr>
-    </thead>
-    <tbody>
-      @for(p of infos.planningDuJour; track $index) {
-        <tr>
-          <td>
-            <span class="fw-bold">{{ p.date | date:'short' }}</span>
-          </td>
-          <td>Consultation générale</td>
-          <td>{{ p.fullName }}</td>
-          <td class="text-center">
-            <span class="badge rounded-pill fw-bold p-2 text-dark"
-                  [class.bg-success]="p.statut === 'EFFECTUE'"
-                  [class.bg-danger]="p.statut === 'ANNULE'"
-                  [class.bg-warning]="p.statut === 'CONFIRME'">
-              {{ p.statut }}
-            </span>
-          </td>
-        </tr>
-      }
-    </tbody>
-  </table>
-</div>
+
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0 fw-bold">Planning du jour</h5>
+        <span class="badge bg-light text-dark">Aujourd’hui</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle table-hover">
+
+          <thead class="table-light">
+            <tr>
+              <th>Date & Heure</th>
+              <th>Type</th>
+              <th>Patient</th>
+              <th class="text-center">Statut</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for(p of infos.planningDuJour; track $index) {
+              <tr>
+                <td class="fw-semibold">
+                  {{ p.date | date:'short' }}
+                </td>
+
+                <td class="text-muted">
+                  Consultation générale
+                </td>
+
+                <td>
+                  {{ p.fullName }}
+                </td>
+
+                <td class="text-center">
+                  <span class="badge rounded-pill px-3 py-2 fw-semibold text-dark"
+                        [class.bg-success]="p.statut === 'EFFECTUE'"
+                        [class.bg-danger]="p.statut === 'ANNULE'"
+                        [class.bg-warning]="p.statut === 'CONFIRME'">
+                    {{ p.statut }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
     </div>
   </div>
+
 </div>

@@ -1,7 +1,7 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.DoctorDashboardDTO;
-import com.example.cabinetPilot.demo.dtos.PatientDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.DoctorDashboardDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDashboardDTO;
 
 public interface IserviceDashboard {
     public PatientDashboardDTO getPatientDashboard(int idPatient);

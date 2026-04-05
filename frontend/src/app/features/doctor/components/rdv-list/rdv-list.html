@@ -3,6 +3,8 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="fw-bold">Rendez-vous des patients</h3>
+              <button class="btn btn-secondary" [routerLink]="`/${getState()}/dash`" >Retour</button>
+
   </div>
 
   <!-- Toast -->
@@ -75,7 +77,7 @@
             <!-- Actions -->
             <div class="d-flex gap-2 flex-wrap">
 
-              @if (getState()==="doctor" && a.statut==='ANNULE') {
+              @if (getState()==="doc" && a.statut==='ANNULE') {
               <button class="btn btn-danger btn-sm flex-fill" (click)="delete(a)">
                 Supprimer
               </button>
@@ -87,7 +89,7 @@
                 Annuler
               </button>
 
-              @if(canCreateConsultation(a) && getState()=='doctor') {         
+              @if(canCreateConsultation(a) && getState()=='doc') {         
               <button class="btn btn-success btn-sm flex-fill"
                 [routerLink]="`/doc/medicalRec/consultations/new/patient/${a.idPatient}/rdv/${a.id}`">
                 Consultation

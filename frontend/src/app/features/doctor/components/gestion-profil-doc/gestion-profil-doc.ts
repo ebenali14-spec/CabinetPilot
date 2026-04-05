@@ -2,10 +2,11 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GestionProfil } from '../../../sharedAll/services/gestionProfil/gestion-profil';
 import { Doctor } from '../../../../models/doctor';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-gestion-profil-doc',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './gestion-profil-doc.html',
   styleUrl: './gestion-profil-doc.css',
 })

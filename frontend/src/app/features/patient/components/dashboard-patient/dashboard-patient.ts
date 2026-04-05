@@ -23,7 +23,7 @@ export class DashboardPatient implements OnInit {
         this.infos=u 
         console.log(u)
       },error:(err)=>{
-        console.log(err.error)
+        console.log(err.error.message)
       }
     })
     

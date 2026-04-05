@@ -1,9 +1,9 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.CabinetDoctorDTO;
-import com.example.cabinetPilot.demo.dtos.StaffDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CabinetDoctorDTO;
+import com.example.cabinetPilot.demo.entities.dtos.StaffDTO;
 import com.example.cabinetPilot.demo.entities.*;
-import com.example.cabinetPilot.demo.dtos.PatientDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDTO;
 import com.example.cabinetPilot.demo.repositories.CabinetRepository;
 import com.example.cabinetPilot.demo.repositories.DoctorRepository;
 import com.example.cabinetPilot.demo.repositories.PatientRepository;

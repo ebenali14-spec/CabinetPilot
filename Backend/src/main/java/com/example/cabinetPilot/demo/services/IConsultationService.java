@@ -1,8 +1,8 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.ConsultationDetailsDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ConsultationDetailsDTO;
 import com.example.cabinetPilot.demo.entities.Consultation;
-import com.example.cabinetPilot.demo.entities.CreateConsultationDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreateConsultationDTO;
 
 public interface IConsultationService {
     public Consultation creerConsultation(CreateConsultationDTO dto);

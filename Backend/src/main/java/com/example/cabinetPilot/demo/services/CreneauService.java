@@ -1,7 +1,7 @@
 package com.example.cabinetPilot.demo.services;
 
-import com.example.cabinetPilot.demo.dtos.CreneauDTO;
-import com.example.cabinetPilot.demo.dtos.CreneauGenerateDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauDTO;
+import com.example.cabinetPilot.demo.entities.dtos.CreneauGenerateDTO;
 import com.example.cabinetPilot.demo.entities.*;
 import com.example.cabinetPilot.demo.repositories.AppointmentRepository;
 import com.example.cabinetPilot.demo.repositories.CreneauRepository;

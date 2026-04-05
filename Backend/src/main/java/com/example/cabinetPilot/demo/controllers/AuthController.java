@@ -1,7 +1,7 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.entities.AuthResponse;
-import com.example.cabinetPilot.demo.entities.LoginRequest;
+import com.example.cabinetPilot.demo.entities.dtos.AuthResponse;
+import com.example.cabinetPilot.demo.entities.dtos.LoginRequest;
 import com.example.cabinetPilot.demo.entities.Patient;
 import com.example.cabinetPilot.demo.entities.User;
 import com.example.cabinetPilot.demo.enums.UserRole;

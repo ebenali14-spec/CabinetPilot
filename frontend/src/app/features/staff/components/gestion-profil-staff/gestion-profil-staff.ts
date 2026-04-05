@@ -2,9 +2,10 @@ import { Component, inject, OnInit,  } from '@angular/core';
 import { GestionProfil } from '../../../sharedAll/services/gestionProfil/gestion-profil';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Staff } from '../../../../models/staff';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-gestion-profil-staff',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './gestion-profil-staff.html',
   styleUrl: './gestion-profil-staff.css',
 })

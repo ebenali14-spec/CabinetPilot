@@ -1,7 +1,6 @@
-package com.example.cabinetPilot.demo.dtos;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 import java.util.List;
-import java.util.Map;
 
 public class DoctorDashboardDTO {
     private String nom;

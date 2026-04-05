@@ -27,10 +27,13 @@
 
   <!-- Header -->
   @if (consultation) {
+                <button class="btn btn-secondary" [routerLink]="`/doc/dash`" >Retour</button>
+
     @if(getState()!='doctor'){
 
     <div class="d-flex justify-content-between align-items-center mb-4">
       <h3 class="mb-0">Détails de la consultation</h3>
+
     </div>
 
     <!-- Infos générales -->

@@ -1,12 +1,12 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { FormArray, FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { ConsultService } from '../../services/consultService/consult-service';
 import { CreateConsultation } from '../../../../models/doctor';
 
 @Component({
   selector: 'app-consultation-add',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './consultation-add.html',
   styleUrl: './consultation-add.css',
 })

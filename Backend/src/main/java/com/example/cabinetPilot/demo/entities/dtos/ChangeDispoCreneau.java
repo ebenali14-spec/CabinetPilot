@@ -1,4 +1,4 @@
-package com.example.cabinetPilot.demo.dtos;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 public class ChangeDispoCreneau {
     private int idDTO;

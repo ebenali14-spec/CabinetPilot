@@ -1,6 +1,6 @@
 package com.example.cabinetPilot.demo.controllers;
 
-import com.example.cabinetPilot.demo.dtos.PatientDTO;
+import com.example.cabinetPilot.demo.entities.dtos.PatientDTO;
 import com.example.cabinetPilot.demo.services.IPatientService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;

@@ -1,4 +1,4 @@
-package com.example.cabinetPilot.demo.dtos;
+package com.example.cabinetPilot.demo.entities.dtos;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

@@ -1,9 +1,9 @@
 package com.example.cabinetPilot.demo.controllers;
 
 import com.example.cabinetPilot.demo.entities.Appointment;
-import com.example.cabinetPilot.demo.dtos.AppointmentCreateDTO;
-import com.example.cabinetPilot.demo.dtos.AppointmentDTO;
-import com.example.cabinetPilot.demo.entities.ResDTO;
+import com.example.cabinetPilot.demo.entities.dtos.AppointmentCreateDTO;
+import com.example.cabinetPilot.demo.entities.dtos.AppointmentDTO;
+import com.example.cabinetPilot.demo.entities.dtos.ResDTO;
 import com.example.cabinetPilot.demo.services.IAppointmentService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

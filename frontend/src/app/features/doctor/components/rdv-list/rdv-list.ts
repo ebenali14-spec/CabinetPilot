@@ -17,13 +17,13 @@ export class RdvList implements OnInit {
   list!:AppointmentDTO[]
   successMsg=""
   errorMsg=""
+  
   getState(){
-    return localStorage.getItem("state")
+    let st=localStorage.getItem("state")
+    return st=='doctor'?'doc':'staff'
   }
   urlChemin(){
-    let state=this.getState()
-    if (state==="doctor") state="doc"
-    return "/"+state+"/medicalRec"
+    return "/"+this.getState()+"/medicalRec"
   }
   ngOnInit(): void {
     this.appSer.getAllApointments().subscribe(d=>{this.list=d

@@ -6,11 +6,11 @@ import { FormHelper } from '../../../../helpers/form-helper';
 import { CreneauService } from '../../services/creneauService/creneau-service';
 import { GenerateCreneauDTO } from '../../../../models/generate-creneau-dto';
 import { DashboardServiceAllUsers } from '../../../sharedAll/services/dashboardServiceAllUsers/dashboard-service-all-users';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-new-creneau',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule,RouterLink],
   templateUrl: './new-creneau.html',
   styleUrl: './new-creneau.css',
 })
