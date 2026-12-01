@@ -2,7 +2,6 @@
 
   <h4 class="mb-3">Choisir un créneau</h4>
 
-  <!-- Liste des créneaux -->
   <div class="row">
 @if (listCreneauxDispo.length==0) {
 <div class="container d-flex justify-content-center align-items-center" style="min-height: 200px;">
@@ -29,22 +28,18 @@
 
         <div class="card p-3 shadow-sm text-center">
 
-          <!-- Jour -->
           <div class="fw-bold">
             {{ c.jour | date:'fullDate' }}
           </div>
 
-          <!-- Heure -->
           <div class="mt-1">
             {{ c.heureDebut.slice(0,5) }} - {{ c.heureFin.slice(0,5) }}
           </div>
 
-          <!-- Durée -->
           <div class="small text-muted">
             {{ c.duree }} min
           </div>
 
-          <!-- Bouton -->
           <button 
             class="btn btn-primary mt-2"
             (click)="prendreRdv(c)">
@@ -58,7 +53,6 @@
 
   </div>
   
-  <!-- Toast succès -->
   @if (sucessMsg) {
     <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex">
@@ -70,7 +64,6 @@
     </div>
   }
 
-  <!-- Toast erreur -->
   @if (errorMsg) {
     <div class="toast show align-items-center text-bg-danger border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex">

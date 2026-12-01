@@ -11,5 +11,4 @@ public interface IAppointmentService {
     public List<AppointmentDTO> getAppointmentsByIdPatient(int id );
     public List<AppointmentDTO> getAllApointments();
     public Appointment cancelAppointment(int id);
-    public boolean deleteAppointment(int id);
 }

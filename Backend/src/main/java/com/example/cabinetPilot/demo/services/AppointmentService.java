@@ -58,12 +58,5 @@ public class AppointmentService implements IAppointmentService {
         return appointmentRepository.save(appointment);
     }
 
-    @Override
-    public boolean deleteAppointment(int id) {
-        Appointment appointment=appointmentRepository.findById(id).orElseThrow(()->new RuntimeException( "Rdv non trouvé"));
-        if(appointment.getStatut()!=AppointmentStatus.ANNULE)
-            throw new RuntimeException("impossible de supprimer un rdv non annulé");
-        appointmentRepository.deleteById(id);
-        return appointmentRepository.findById(id).isEmpty();
-    }
+
 }

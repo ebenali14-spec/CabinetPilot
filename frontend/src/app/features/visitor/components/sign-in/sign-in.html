@@ -15,7 +15,6 @@
 
             <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
 
-              <!-- Nom -->
               <div class="mb-3">
                 <label class="form-label">Nom</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'nom')"
@@ -25,7 +24,6 @@
                 }
               </div>
 
-              <!-- Prénom -->
               <div class="mb-3">
                 <label class="form-label">Prénom</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'prenom')"
@@ -34,7 +32,6 @@
                   <div class="invalid-feedback d-block">{{ formHelper.getError(signInForm, 'prenom') }}</div>
                 }
               </div>
-<!--Adresse date naissance sexe-->
   <div class="mb-3">
                 <label class="form-label">Adresse</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'adresse')"
@@ -73,7 +70,6 @@
   }
 </div>
     
-              <!-- Email -->
               <div class="mb-3">
                 <label class="form-label">Email</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'email')"
@@ -83,7 +79,6 @@
                 }
               </div>
 
-              <!-- Téléphone -->
               <div class="mb-3">
                 <label class="form-label">Téléphone</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'telephone')"
@@ -93,7 +88,6 @@
                 }
               </div>
 
-              <!-- Password + login -->
                 <div class="mb-3">
                 <label class="form-label">Login</label>
                 <input  [class.is-invalid]="formHelper.isInvalid(signInForm, 'login')"
@@ -111,7 +105,6 @@
                 }
               </div>
 
-              <!-- Button -->
               <button [disabled]="signInForm.invalid" class="btn btn-primary w-100">
                 S'inscrire
               </button>

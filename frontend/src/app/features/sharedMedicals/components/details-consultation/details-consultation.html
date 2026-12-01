@@ -1,6 +1,5 @@
 <div class="container py-4">
 
-  <!-- Erreur -->
 @if(sucessMsg) {
   <div class="toast-container position-fixed top-0 end-0 p-3">
     <div class="toast show align-items-center text-bg-success border-0">
@@ -25,7 +24,6 @@
   </div>
 }
 
-  <!-- Header -->
   @if (consultation) {
                 <button class="btn btn-secondary" [routerLink]="`/doc/dash`" >Retour</button>
 
@@ -36,7 +34,6 @@
 
     </div>
 
-    <!-- Infos générales -->
     <div class="card shadow-sm mb-4">
       <div class="card-body">
 
@@ -55,7 +52,6 @@
       </div>
     </div>
 
-    <!-- Diagnostics -->
     <div class="card shadow-sm mb-4">
       <div class="card-body">
 
@@ -76,7 +72,6 @@
       </div>
     </div>
 
-    <!-- Notes -->
     <div class="card shadow-sm mb-4">
       <div class="card-body">
 
@@ -97,7 +92,6 @@
       </div>
     </div>
 
-    <!-- Ordonnances -->
     <div class="card shadow-sm mb-4">
       <div class="card-body">
 
@@ -126,7 +120,6 @@
       </div>
     </div>
 
-    <!-- Traitements -->
     <div class="card shadow-sm mb-4">
       <div class="card-body">
 
@@ -190,7 +183,6 @@
           </div>
         </div>
 
-        <!-- Infos générales -->
         <div class="card shadow-sm mb-4">
           <div class="card-body">
             <p class="mb-1"><strong>ID :</strong> {{ consultation.idConsultation }}</p>
@@ -202,7 +194,6 @@
           </div>
         </div>
 
-        <!-- Diagnostics -->
         <div class="card shadow-sm mb-4">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -240,7 +231,6 @@
           </div>
         </div>
 
-        <!-- Notes -->
         <div class="card shadow-sm mb-4">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -269,7 +259,6 @@
           </div>
         </div>
 
-        <!-- Ordonnances -->
         <div class="card shadow-sm mb-4">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">
@@ -301,7 +290,6 @@
           </div>
         </div>
 
-        <!-- Traitements -->
         <div class="card shadow-sm mb-4">
           <div class="card-body">
             <div class="d-flex justify-content-between align-items-center mb-3">

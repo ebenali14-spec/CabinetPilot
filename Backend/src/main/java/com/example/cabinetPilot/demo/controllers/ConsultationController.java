@@ -27,7 +27,7 @@ public class ConsultationController {
         }
     }
 
-    //get consult by Id
+    //get consult by Iddd
     @GetMapping("/{id}")
     public ResponseEntity<?> getConsultById(@PathVariable("id") int id){
         try{

@@ -52,15 +52,6 @@ public class AppointmentController {
             return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
         }
     }
-    // delete appointment
-    @DeleteMapping("{id}")
-    public ResponseEntity<ResDTO> deleteAppointment(@PathVariable("id") int id){
-        try{
-            if(appointmentService.deleteAppointment(id))
-                return ResponseEntity.ok(new ResDTO("rdv supprimé avec success"));
-            return ResponseEntity.badRequest().body(new ResDTO("Erreur de suppression du rdv"));
-        }catch (RuntimeException e){
-            return ResponseEntity.badRequest().body(new ResDTO(e.getMessage()));
-        }
-    }
+
+
 }

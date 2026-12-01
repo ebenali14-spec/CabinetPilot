@@ -28,13 +28,11 @@
 }
   <form [formGroup]="consultationForm" (ngSubmit)="onSubmit()">
 
-    <!-- Motif -->
     <div class="mb-3">
       <label class="form-label">Motif</label>
       <input type="text" class="form-control" formControlName="motif">
     </div>
 
-    <!-- Notes -->
     <div class="mb-3">
       <label class="form-label">Notes</label>
 
@@ -53,7 +51,6 @@
       </button>
     </div>
 
-    <!-- Diagnostics -->
     <div class="mb-3">
       <label class="form-label">Diagnostics</label>
 
@@ -80,7 +77,6 @@
       </button>
     </div>
 
-    <!-- Ordonnances -->
     <div class="mb-3">
       <label class="form-label">Ordonnances</label>
 
@@ -117,7 +113,6 @@
       </button>
     </div>
 
-    <!-- Traitements -->
     <div class="mb-3">
       <label class="form-label">Traitements</label>
 
@@ -155,7 +150,6 @@
       </button>
     </div>
 
-    <!-- Submit -->
     <button class="btn btn-success w-100 mt-3">
       Enregistrer
     </button>

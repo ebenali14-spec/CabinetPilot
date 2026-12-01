@@ -1,0 +1,16 @@
+# Secrets
+.env
+.env.*
+application-local.properties
+
+# Logs
+*.log
+
+# Système
+.DS_Store
+Thumbs.db
+
+# IDE (au cas où un dossier n'a pas le sien)
+.idea/
+.vscode/
+*.iml

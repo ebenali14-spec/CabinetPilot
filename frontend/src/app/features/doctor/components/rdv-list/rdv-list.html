@@ -1,13 +1,11 @@
 <div class="container py-4">
 
-  <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
     <h3 class="fw-bold">Rendez-vous des patients</h3>
               <button class="btn btn-secondary" [routerLink]="`/${getState()}/dash`" >Retour</button>
 
   </div>
 
-  <!-- Toast -->
   <div class="toast-container position-fixed top-0 end-0 p-3">
 
     @if(successMsg) {
@@ -32,7 +30,6 @@
 
   </div>
 
-  <!-- Grid -->
   <div class="row g-4">
 
     @for(a of list; track $index) {
@@ -42,7 +39,6 @@
 
         <div class="card-body d-flex flex-column">
 
-          <!-- Header -->
           <div class="d-flex justify-content-between align-items-center mb-3">
             <h6 class="fw-bold mb-0">Rendez-vous</h6>
 
@@ -55,7 +51,6 @@
             </span>
           </div>
 
-          <!-- Infos -->
           <div class="mb-2">
             <div class="text-muted small">Date</div>
             <div class="fw-semibold">{{ a.date | date:'fullDate' }}</div>
@@ -71,17 +66,11 @@
             <div class="fw-semibold">Dr {{ a.nomDoctor }} {{ a.prenomDoctor }}</div>
           </div>
 
-          <!-- Spacer -->
           <div class="mt-auto">
 
-            <!-- Actions -->
             <div class="d-flex gap-2 flex-wrap">
 
-              @if (getState()==="doc" && a.statut==='ANNULE') {
-              <button class="btn btn-danger btn-sm flex-fill" (click)="delete(a)">
-                Supprimer
-              </button>
-              }
+            
 
               @if (a.statut === "CONFIRME") {
 
@@ -100,7 +89,6 @@
 
             </div>
 
-            <!-- Voir -->
             <button class="btn btn-primary btn-sm w-100 mt-2"
               [routerLink]="[this.urlChemin(), a.idPatient]">
               Voir dossier

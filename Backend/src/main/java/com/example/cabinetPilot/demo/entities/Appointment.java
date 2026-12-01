@@ -12,7 +12,7 @@ public class Appointment {
     private int id;
     private LocalDateTime date;
     @Enumerated(EnumType.STRING)
-    private AppointmentStatus statut; // EN_ATTENTE, CONFIRME, ANNULE, EFFECTUE, ABSENT
+    private AppointmentStatus statut; // , CONFIRME, ANNULE, EFFECTUE
     @ManyToOne
     @JoinColumn(name = "patient_id")
     private Patient patient;

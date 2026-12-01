@@ -74,7 +74,7 @@ public class GestionProfilController {
             return ResponseEntity.status(400).body(new ResDTO(e.getMessage()));
         }
     }
-// infos home page
+// infos home page(verify with front)
     @GetMapping("/public")
     public ResponseEntity<?> getHomeinfos() {
         try {

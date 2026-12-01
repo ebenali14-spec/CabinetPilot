@@ -1,6 +1,5 @@
 <div class="container py-4">
 
-  <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-4">
              <button class="btn btn-secondary" routerLink="/staff/dash" >Retour</button>
 
@@ -12,7 +11,6 @@
     </a>
   </div>
 
-  <!-- Toast -->
   <div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1050;">
 
     @if (sucessMsg) {
@@ -37,7 +35,6 @@
 
   </div>
 
-  <!-- Empty state -->
   @if(Object.keys(groupedCreneaux).length == 0) {
     <div class="d-flex justify-content-center align-items-center" style="min-height: 300px;">
       <div class="card border-0 shadow-sm rounded-4 text-center p-4" style="max-width: 400px;">
@@ -60,17 +57,14 @@
     </div>
   }
 
-  <!-- Liste -->
   @for (day of groupedCreneaux | keyvalue; track day.key) {
 
-    <!-- Day header -->
     <div class="mt-4 mb-3">
       <h5 class="fw-bold border-bottom pb-2">
         {{ day.key | date:'fullDate' }}
       </h5>
     </div>
 
-    <!-- Grid -->
     <div class="row g-3">
 
       @for (c of day.value; track c.idDTO) {
@@ -80,12 +74,10 @@
 
           <div class="card-body d-flex flex-column text-center">
 
-            <!-- Time -->
             <div class="fw-bold fs-5">
               {{ c.heureDebut.slice(0, 5) }} - {{ c.heureFin.slice(0, 5) }}
             </div>
 
-            <!-- Info -->
             <div class="d-flex justify-content-center align-items-center gap-2 mt-2">
 
               <span class="text-muted small">
@@ -101,7 +93,6 @@
 
             </div>
 
-            <!-- Spacer -->
             <div class="mt-auto pt-3">
 
               <button 

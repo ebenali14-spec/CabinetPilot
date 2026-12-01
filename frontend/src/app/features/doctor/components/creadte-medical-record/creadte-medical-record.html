@@ -1,4 +1,3 @@
-<!-- create-dossier.component.html -->
 <div class="container py-4">
 
   <div class="card shadow-sm">
@@ -10,7 +9,6 @@
 
       <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
-        <!-- Groupe sanguin -->
       <div class="mb-3">
   <label class="form-label">Groupe sanguin</label>
 
@@ -35,7 +33,6 @@
   </div>
 </div>
 
-        <!-- ALLERGIES -->
         <div class="mb-4">
           <label class="form-label">Allergies</label>
 
@@ -54,7 +51,6 @@
                   (click)="addAllergie()">+ Ajouter allergie</button>
         </div>
 
-        <!-- ANTECEDENTS -->
         <div class="mb-4">
           <label class="form-label">Antécédents médicaux</label>
 
@@ -73,7 +69,6 @@
                   (click)="addAntecedent()">+ Ajouter antécédent</button>
         </div>
 
-        <!-- MALADIES -->
         <div class="mb-4">
           <label class="form-label">Maladies chroniques</label>
 
@@ -92,7 +87,6 @@
                   (click)="addMaladie()">+ Ajouter maladie</button>
         </div>
 
-        <!-- BUTTONS -->
         <div class="text-center">
           <button type="submit" class="btn btn-primary" [disabled]="form.invalid">
             Enregistrer
@@ -103,7 +97,6 @@
 
     </div>
   </div>
-   <!-- Toast succès -->
   @if (successmsg) {
     <div class="toast show align-items-center text-bg-success border-0 mb-2" role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex">
@@ -115,7 +108,6 @@
     </div>
   }
 
-  <!-- Toast erreur -->
   @if (errorMsg) {
     <div class="toast show align-items-center text-bg-danger border-0 mb-2 " role="alert" aria-live="assertive" aria-atomic="true">
       <div class="d-flex">

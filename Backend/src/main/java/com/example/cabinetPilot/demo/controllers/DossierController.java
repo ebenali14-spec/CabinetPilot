@@ -35,7 +35,7 @@ public class DossierController {
                 return ResponseEntity.status(400).body(new ResDTO(e.getMessage()));
             }
         }
-        // update medical rec
+        // update medical rec (needs to be verified)
         @PutMapping("/{id}")
     public ResponseEntity<ResDTO> updateDossier(@RequestBody  CreateDossierDTO dto,@PathVariable("id") int id){
             try{

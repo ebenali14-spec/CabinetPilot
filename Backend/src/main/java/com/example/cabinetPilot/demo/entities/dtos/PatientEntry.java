@@ -12,9 +12,9 @@ public class PatientEntry {
     private String adresse;
     @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate dateNaissance;
-    private String sexe; // On peut aussi utiliser une Enum (HOMME, FEMME)
+    private String sexe;
     private String email;
-    private String telephone; // String est préférable pour garder le '0' initial
+    private String telephone;
     private String login;
     private String password;
     private int idDoc;

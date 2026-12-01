@@ -5,7 +5,7 @@ import java.util.List;
 public class CreateConsultationDTO {
     private String motif;
     private int appointmentId;      // pour récupérer doctor + dossier automatiquement
-    private List<String> notes;     // simple liste de textes
+    private List<String> notes;     // a mettre dans l entity notes
     private List<DiagnosticDTO> diagnostics;
     private List<OrdonnanceDTO> ordonnances;
     private List<TraitementDTO> traitements;
